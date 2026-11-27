@@ -30,10 +30,17 @@ logs-lm2-system-*      syslog, auth, kernel
 logs-lm2-docker-*      all other containers
 logs-*                 Data View over all sources
 
+logs-lm2-other-*       fallback in the demo logstash.conf (slide 15)
+
 service: "zeiterfassung" and level: "ERROR"
 event.action: "ssh-login" and event.outcome: "failure"
 container.name: "saii-zeiterfassung"
+container.name: "saii-zeiterfassung" and app.event.action: "login" and app.event.outcome: "failure"
 ```
+
+Demo `logstash.conf` (slide 15 screenshot): input `beats` on 5044 plus `tcp` on 5000 with `codec => json_lines` and `log_source => "direct-test"` for test events; the filter routes by `[container][name] =~ /(?i)zeiterfassung/` → `logs-zeiterfassung-%{+yyyy.MM.dd}` (with `service.name => zeiterfassung`), `log_source == "lm2-system"` → `logs-lm2-system-…`, any other container → `logs-lm2-docker-…`, the rest → `logs-lm2-other-…`; output to `http://elasticsearch:9200` with `index => "%{[@metadata][target_index]}"` and `ilm_enabled => false`. Compose project `saii-elk`: containers `saii-elasticsearch`, `saii-kibana`, `saii-logstash`, `saii-filebeat`, volumes `saii-elk_filebeat-data`, `saii-elk_elasticsearch-data`, network `saii-elk_elk`.
+
+The demo app logs failed logins as JSON (slide 14): `app.event.action: login`, `app.event.outcome: failure`, `app.level: WARNING`, `app.message: Login fehlgeschlagen`, `app.service: zeiterfassung`, `app.source.ip`, `app.user.name`. Kibana in the demo runs at `http://192.168.110.60:5601`.
 
 Monitoring Use Case example "5x Failed login alarmieren": ≥ 5 failed SSH logins from the same `source.ip` within 10 minutes between 20:00 and 06:00, grouped by `source.ip`, alert with host, IP, count, time and runbook to Mattermost via a protected webhook, Pending → Firing → Resolved. Nachweis: 4 attempts no alert, 5th attempt Mattermost alert, then Resolved.
 
@@ -69,6 +76,6 @@ Drafts go to `work/`.
 ## Erkenntnisse
 
 - Slides require ELK, and so does the Projektabgabe checklist ("ELK Data Views, gespeicherte Suchen und Dashboards"); our open decision was ELK vs Loki on 1 vCPU: see [LEARNINGS](../LEARNINGS.md).
-- The `logs-zeiterfassung-*` routing and the `service`/`level` search assume JSON logs from the app. App v1.5 has no structured logs yet (work package 04).
+- The `logs-zeiterfassung-*` routing and the `service`/`level` search assume JSON logs from the app. App v1.5 has no structured logs yet (work package 04). The lecturer's demo app already logs login failures as JSON under `app.*`, which also needs the login we don't have yet.
 - The lecturer's reference network plan (slide 20) uses other IPs than our VMs: LM1 .110.70, KL1 .110.60, LM2 .120.70, KL2 .120.110. Ours are verified in [NETWORK.md](../NETWORK.md) (LM1 .110.60, KL1 .110.70, LM2 .120.60, KL2 .120.70). It also puts PostgreSQL (5432), Logstash, Elasticsearch, Kibana and Mattermost all on LM2, and Kali→LM2 over HTTPS 3000/5601/8080.
 - The Projektabgabe checklist's Teams folder structure jumps from 04 to 06 (no 05).
