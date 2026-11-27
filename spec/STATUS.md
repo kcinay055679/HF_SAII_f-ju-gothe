@@ -32,7 +32,7 @@ From the team's Grober Ablaufplan (Tag 8). Status: ✅ done · 🟡 partial · �
 | 09 | Recherche: A4 ready in abgaben; video still to record | [tag09](tag09_2026-11-06/README.md) |
 | 09 | Datenflussplan + Netzwerkplan v3: ready in abgaben, to hand in via Teams | [tag09](tag09_2026-11-06/README.md) |
 | 10 | Nachweis, Monitoring-Definition, Runbooks, Containerarchitektur, Netzwerkplan v4: ready in abgaben, to hand in via the Tag 10 Teams folder | [tag10](tag10_2026-11-13/README.md) |
-| 11 | ELK evidence ready in abgaben; Gespeicherte Suche + Root-Cause-Zeitleiste and five Use Cases open | [tag11](tag11_2026-11-20/README.md) |
+| 11 | ELK evidence and Root-Cause-Zeitleiste (with saved search): ready in abgaben, to hand in via Teams. Five Use Cases ready in abgaben as input for Tag 12 | [tag11](tag11_2026-11-20/README.md) |
 | – | Projektabgabe 09.01.2027: binding checklist (source, architecture, Inbetriebnahme, observability incl. ELK + Mattermost, security/recovery with RTO/RPO, incident report, handover, video ≤ 5 min) in `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf` | [tag11](tag11_2026-11-20/README.md) |
 
 ## Open decisions

@@ -1,0 +1,27 @@
+$ cat ~/tag11-fault.log                       # Testskript auf LM2
+09:53:23  original /data mode 755
+09:53:23  traffic start (1 Stamp + 1 /board pro Sekunde)
+09:55:23  fault start, mode 555
+10:02:24  fix, mode 755
+10:11:24  traffic stop
+
+$ grep tag11-fault /var/log/syslog            # Marker im Systemlog
+09:55:23  tag11-fault: FAULT START: chmod 555 /data in container zeiterfassung (was 755)
+10:02:23  tag11-fault: FAULT FIX: chmod 755 /data in container zeiterfassung
+
+$ docker logs -t zeiterfassung                # erste Fehler (UTC+1)
+09:55:24  ERROR in app: Exception on /stamp [POST]
+09:55:24  sqlite3.OperationalError: attempt to write a readonly database
+09:55:26  WARNING in app: health check failed: [Errno 13] Permission denied: '/data/.health-rvo0kvgz'
+09:55:26  "GET /health HTTP/1.1" 503
+09:55:57  3. fehlgeschlagener Healthcheck -> Container unhealthy
+10:02:23  letzter Fehler: ERROR in app: Exception on /board [GET]
+10:02:35  health_status: healthy
+
+Prometheus ALERTS{alertname="ZeiterfassungHighErrorRate"}
+09:55:48  pending   (5xx-Quote > 5 %)
+10:00:48  firing    (nach for: 5m)
+10:07     resolved  (Quote 7.8 % um 10:07, 0 % ab 10:08)
+
+5xx-Quote über 5 Minuten (Prometheus, je Minute)
+09:56 21.8 % | 09:58 55.3 % | 10:00 92.1 % | 10:01-10:02 100 % | 10:04 71.1 % | 10:06 29.3 % | 10:07 7.8 % | 10:08 0 %

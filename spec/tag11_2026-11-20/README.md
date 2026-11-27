@@ -62,10 +62,18 @@ Done on 27.11. (after the course day), by Claude over SSH and Tailscale.
 - [x] 4× wrong password over SSH from KL1 (192.168.110.70), found in Kibana with `user.name` and `source.ip`
 - [x] Leitfragen answered (in the Nachweis PDF)
 - [x] Saved search "LM2 SSH Failed Logins"
-- [ ] Controlled error triggered and explained on a root-cause timeline, with its own saved search
-- [ ] Five Use Cases (actor, goal, result), incl. monitoring Use Cases for Mattermost
+- [x] Controlled error triggered and explained on a root-cause timeline, with its own saved search: `/data` read-only in the app container 09:55:23–10:02:23, saved search "Zeiterfassung Fehler (5xx, ERROR, WARNING)" (id `zeiterfassung-fehler`), Logstash now parses the app's access and error lines (`30-zeiterfassung-http.conf`)
+- [x] Five Use Cases (actor, goal, result), incl. monitoring Use Cases for Mattermost: 2 tool, 3 monitoring with the slide's extra rows
 - [ ] Saved search + root-cause timeline handed in via Teams
 - [ ] ELK evidence handed in via Teams
+
+## Ergebnisse
+
+[`abgaben/tag11_2026-11-20/`](../../abgaben/tag11_2026-11-20/)
+
+- `f_you_goethe_26a_SAII_Nachweis_ELK_LM2.pdf` + `nachweise/*.png`: ELK installation evidence and Leitfragen
+- `f_you_goethe_26a_SAII_RootCause_Zeitleiste.pdf` + `nachweise/rootcause/`: controlled error, saved search, root-cause timeline
+- `f_you_goethe_26a_SAII_UseCases.pdf`: five Use Cases, input for Tag 12 (Mattermost)
 
 ## Working files
 
@@ -79,4 +87,5 @@ Drafts go to [`work/`](work/).
 - The Projektabgabe checklist's Teams folder structure jumps from 04 to 06 (no 05).
 - URLs (over Tailscale): Kibana `http://192.168.120.60:5601` (no login), Elasticsearch `http://192.168.120.60:9200`, Logstash API `:9600`.
 - Elasticsearch security is off, like the lecturer's demo: 9200 and 5601 are open in dmz0 without login. Fine for the lab, a risk-list item before the acceptance.
+- The controlled error showed that `ZeiterfassungDown` misses a half-broken app and that `ZeiterfassungHighErrorRate` needs 5½ minutes to fire: see [LEARNINGS](../LEARNINGS.md).
 - Loki would be lighter on LM2, but neither the slides nor the Projektabgabe checklist mention it. Only the lecturer can allow it.

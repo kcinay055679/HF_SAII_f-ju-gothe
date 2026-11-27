@@ -2,6 +2,10 @@
 
 Things we noticed along the way. Newest first. Each entry names the Tag it came up on and what it affects.
 
+## 2026-11-27 · Tag 11 · Our alerts miss a half-broken app and fire late
+
+Controlled error: `/data` read-only in the app container for 7 minutes, every Stamp got a 500. The app logs showed the cause after 1 s and Docker marked the container unhealthy after 34 s, but `ZeiterfassungHighErrorRate` only fired after 5 min 25 s (5-minute rate plus `for: 5m`) and resolved about 5 minutes after the fix. `ZeiterfassungDown` never fired, because `/metrics` kept answering and `up` stayed 1. Docker Compose only marks the container unhealthy, nothing restarts or reroutes. Affects the Mattermost alerting (Tag 12) and the failure challenge at the acceptance. Recommendation: add an alert on the health check (e.g. a blackbox probe of `/health`, or a short-window 5xx rule), and rely on liveness/readiness probes once on Kubernetes.
+
 ## 2026-11-27 · Tag 11 · ELK fits on LM2, but starting it hurts
 
 ELK 9.5.7 on LM2 idles at < 2 % CPU and ≈ 3 GB RAM (Elasticsearch 1.5 GB with 1 GB heap, Kibana 1.1 GB, Logstash 0.5 GB). Kibana needs more than 1 GB, at a 1 GB limit it sat at 911 MiB. Pulling the images (≈ 2 GB compressed) and the first start pushed the load to 7.6 on the single vCPU; together with `unattended-upgrades` containerd timed out once and the pull had to be retried. Affects any restart before or during the live acceptance. Recommendation: pull images ahead of time, never restart the stack during a demo, and ask again for a second vCPU.
