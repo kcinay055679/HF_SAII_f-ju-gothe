@@ -2,7 +2,7 @@
 
 A time-tracking service where people clock in, take breaks and clock out through a web page, delivered to a customer as the SAII HS2026 semester project and run there under monitoring and alerting.
 
-Study-process terms (Module, Tag, Auftrag, Abgabe, Lecturer, Team) are defined once in the parent [`HF_claude_steering/GLOSSARY.md`](../../../GLOSSARY.md).
+Study-process terms (Tag, Auftrag, Abgabe, …) are defined once in the parent [`HF_claude_steering/GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Language
 

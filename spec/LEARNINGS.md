@@ -2,6 +2,10 @@
 
 Things we noticed along the way. Newest first. Each entry names the Tag it came up on and what it affects.
 
+## 2026-11-27 · Tag 10 · The slides' availability SLO is stricter than the spec
+
+The Tag 10 slides give the Zeiterfassung SLO as "mindestens 99,5 Prozent pro Kalendermonat", measured as successful health checks, plus 95 % of stamp requests within 500 ms. The product spec says "99 % of requests successful and p95 < 500 ms over 30 days" and wants the exact numbers in an ADR, which doesn't exist yet. The Tag 10 Monitoring-Definition in abgaben already uses 99.5 % per calendar month. It affects the `ZeiterfassungDown`/error-rate alert thresholds and the error budget. Recommendation: write the SLO ADR with 99.5 % per calendar month and 500 ms p95 for `POST /stamp`, then align the spec's monitoring section.
+
 ## 2026-11-13 · Tag 10 · CPU load on LM2 breaks the latency SLO
 
 During the Tag 10 load test (4 GB RAM plus one `yes` process on the single vCPU), the p95 of `POST /stamp` rose from a few ms to 1.4–1.6 s, three times the 500 ms SLO, and `ZeiterfassungSlowStamps` went to pending. RAM load alone did nothing. Any CPU-heavy neighbour on LM2 (Elasticsearch, Argo CD, a build) will hit Persons directly. Arguments for: more vCPUs from the lecturer, Loki instead of ELK, CPU requests/limits once on Kubernetes.
