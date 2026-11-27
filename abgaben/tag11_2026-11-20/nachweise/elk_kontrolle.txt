@@ -1,0 +1,27 @@
+$ docker ps (LM2, 27.11.2026 09:31)
+NAMES                IMAGE                                                 STATUS                    PORTS
+saii-filebeat        docker.elastic.co/beats/filebeat:9.5.7                Up 13 minutes             
+saii-kibana          docker.elastic.co/kibana/kibana:9.5.7                 Up 13 minutes             0.0.0.0:5601->5601/tcp, [::]:5601->5601/tcp
+saii-logstash        docker.elastic.co/logstash/logstash:9.5.7             Up 3 minutes              127.0.0.1:5000->5000/tcp, 5044/tcp, 0.0.0.0:9600->9600/tcp, [::]:9600->9600/tcp
+saii-elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:9.5.7   Up 14 minutes (healthy)   0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp, 9300/tcp
+
+$ curl -s localhost:9200/_cat/indices/logs-*?v&expand_wildcards=all
+health index                                               docs.count store.size
+green  .ds-logs-lm2-docker-2026.11.13-2026.11.27-000001          1666    589.9kb
+green  .ds-logs-lm2-docker-2026.11.27-2026.11.27-000001          1382      1.1mb
+green  .ds-logs-lm2-system-2026.11.27-2026.11.27-000001          2891    993.6kb
+green  .ds-logs-zeiterfassung-2026.11.13-2026.11.27-000001       2263    469.3kb
+green  .ds-logs-zeiterfassung-2026.11.27-2026.11.27-000001        264    287.8kb
+
+$ curl -s localhost:9600/  (Logstash API)
+  "version" : "9.5.7",
+  "status" : "green",
+
+$ docker logs saii-filebeat | grep logstash:5044
+Connection to backoff(async(tcp://logstash:5044)) established
+
+$ grep "Failed password" /var/log/auth.log
+2026-11-27T09:26:52.629188+01:00 li264-vmLM2 sshd-session[73754]: Failed password for vmadmin from 192.168.110.70 port 50560 ssh2
+2026-11-27T09:26:55.827887+01:00 li264-vmLM2 sshd-session[73782]: Failed password for vmadmin from 192.168.110.70 port 38940 ssh2
+2026-11-27T09:27:00.362886+01:00 li264-vmLM2 sshd-session[73790]: Failed password for vmadmin from 192.168.110.70 port 38954 ssh2
+2026-11-27T09:27:06.271958+01:00 li264-vmLM2 sshd-session[73869]: Failed password for vmadmin from 192.168.110.70 port 45674 ssh2

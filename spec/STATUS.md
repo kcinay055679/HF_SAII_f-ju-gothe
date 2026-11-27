@@ -20,7 +20,7 @@ From the team's Grober Ablaufplan (Tag 8). Status: ✅ done · 🟡 partial · �
 | 08 | LM2 / Kubernetes bereitstellen | 🟡 | LM2 network ready (192.168.120.60, internet, SSH via Tailscale). Only 1 vCPU, see [NETWORK.md](NETWORK.md). Docker installed, app runs via Compose. Kubernetes not installed yet |
 | 09 | Deployment durchführen (Argo CD) | ⬜ | |
 | 10 | Kundenseitige Tests | ⬜ | |
-| 11 | Monitoring einrichten | 🟡 | Docker Compose on LM2 from the app repo: app v1.5 with `/metrics`, Prometheus, Node Exporter, Grafana, 7 alert rules with runbooks ([tag10](tag10_2026-11-13/README.md)). No Alertmanager, no logs, not yet on Kubernetes |
+| 11 | Monitoring einrichten | 🟡 | Docker Compose on LM2 from the app repo: app v1.5 with `/metrics`, Prometheus, Node Exporter, Grafana, 7 alert rules with runbooks ([tag10](tag10_2026-11-13/README.md)). ELK 9.5.7 as compose project `saii-elk` with system, Docker and app indices ([tag11](tag11_2026-11-20/README.md)). No Alertmanager, app logs not structured, not yet on Kubernetes |
 | 12 | Alerting & Mattermost | ⬜ | |
 | 13 | Gesamttest & Übergabe | ⬜ | |
 
@@ -32,14 +32,14 @@ From the team's Grober Ablaufplan (Tag 8). Status: ✅ done · 🟡 partial · �
 | 09 | Recherche: A4 ready in abgaben; video still to record | [tag09](tag09_2026-11-06/README.md) |
 | 09 | Datenflussplan + Netzwerkplan v3: ready in abgaben, to hand in via Teams | [tag09](tag09_2026-11-06/README.md) |
 | 10 | Nachweis, Monitoring-Definition, Runbooks, Containerarchitektur, Netzwerkplan v4: ready in abgaben, to hand in via the Tag 10 Teams folder | [tag10](tag10_2026-11-13/README.md) |
-| 11 | Gespeicherte Suche + Root-Cause-Zeitleiste, ELK evidence, five Use Cases: open | [tag11](tag11_2026-11-20/README.md) |
+| 11 | ELK evidence ready in abgaben; Gespeicherte Suche + Root-Cause-Zeitleiste and five Use Cases open | [tag11](tag11_2026-11-20/README.md) |
 | – | Projektabgabe 09.01.2027: binding checklist (source, architecture, Inbetriebnahme, observability incl. ELK + Mattermost, security/recovery with RTO/RPO, incident report, handover, video ≤ 5 min) in `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf` | [tag11](tag11_2026-11-20/README.md) |
 
 ## Open decisions
 
 - Cluster on LM1/LM2: k3d (ADR-0001) vs whatever the Smartlearn project environment provides.
 - Registry product, and whether Argo CD on LM2 can reach GitHub.
-- ELK vs Loki for logs: Tag 11 slides and the Projektabgabe checklist require ELK, see LEARNINGS 2026-11-27. Open is only whether it fits on LM2's 1 vCPU.
+- ELK vs Loki for logs: ELK runs on LM2 since 27.11. and fits (≈ 3 GB RAM, idle CPU < 2 %). Switch to Loki only if the lecturer allows it.
 - Monitoring on LM2: Docker Compose as in the Tag 10 demo, or Kubernetes (kube-prometheus-stack via Argo CD from `deploy/monitoring/`).
 
 ## Roadmap

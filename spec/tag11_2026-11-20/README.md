@@ -54,24 +54,22 @@ Monitoring Use Case example "5x Failed login alarmieren": ≥ 5 failed SSH login
 
 ## Status
 
-- [ ] ELK stack generated, every config reviewed, Compose file validated
-- [ ] Stack running on LM2, all four containers up, ports 9200/5601/9600 answer
-- [ ] Indices `logs-lm2-system-*`, `logs-lm2-docker-*`, `logs-zeiterfassung-*` exist, Data View `logs-*` created
-- [ ] 4× wrong password on LM, failed logins found in Kibana
-- [ ] Leitfragen answered
-- [ ] Saved search with a meaningful name
-- [ ] Controlled error triggered and explained on a root-cause timeline
+Done on 27.11. (after the course day), by Claude over SSH and Tailscale.
+
+- [x] ELK stack generated (Claude Code), every config reviewed, Compose file validated: `zeiterfassung/logging/` (`compose.yaml`, `filebeat/filebeat.yml`, `logstash/pipeline/{logstash,20-ssh-auth}.conf`, `setup-kibana.sh`), `make elk-up`
+- [x] Stack running on LM2 as compose project `saii-elk`, all four containers up, ports 9200/5601/9600 answer, cluster green
+- [x] Indices `logs-lm2-system-*`, `logs-lm2-docker-*`, `logs-zeiterfassung-*` exist, Data View `logs-*` (default) plus one per index
+- [x] 4× wrong password over SSH from KL1 (192.168.110.70), found in Kibana with `user.name` and `source.ip`
+- [x] Leitfragen answered (in the Nachweis PDF)
+- [x] Saved search "LM2 SSH Failed Logins"
+- [ ] Controlled error triggered and explained on a root-cause timeline, with its own saved search
 - [ ] Five Use Cases (actor, goal, result), incl. monitoring Use Cases for Mattermost
 - [ ] Saved search + root-cause timeline handed in via Teams
 - [ ] ELK evidence handed in via Teams
 
-## Ergebnisse
-
-Nothing in `abgaben/tag11_2026-11-20/` yet.
-
 ## Working files
 
-Drafts go to `work/`.
+Drafts go to [`work/`](work/).
 
 ## Erkenntnisse
 
@@ -79,3 +77,6 @@ Drafts go to `work/`.
 - The `logs-zeiterfassung-*` routing and the `service`/`level` search assume JSON logs from the app. App v1.5 has no structured logs yet (work package 04). The lecturer's demo app already logs login failures as JSON under `app.*`, which also needs the login we don't have yet.
 - The lecturer's reference network plan (slide 20) uses other IPs than our VMs: LM1 .110.70, KL1 .110.60, LM2 .120.70, KL2 .120.110. Ours are verified in [NETWORK.md](../NETWORK.md) (LM1 .110.60, KL1 .110.70, LM2 .120.60, KL2 .120.70). It also puts PostgreSQL (5432), Logstash, Elasticsearch, Kibana and Mattermost all on LM2, and Kali→LM2 over HTTPS 3000/5601/8080.
 - The Projektabgabe checklist's Teams folder structure jumps from 04 to 06 (no 05).
+- URLs (over Tailscale): Kibana `http://192.168.120.60:5601` (no login), Elasticsearch `http://192.168.120.60:9200`, Logstash API `:9600`.
+- Elasticsearch security is off, like the lecturer's demo: 9200 and 5601 are open in dmz0 without login. Fine for the lab, a risk-list item before the acceptance.
+- Loki would be lighter on LM2, but neither the slides nor the Projektabgabe checklist mention it. Only the lecturer can allow it.

@@ -2,6 +2,14 @@
 
 Things we noticed along the way. Newest first. Each entry names the Tag it came up on and what it affects.
 
+## 2026-11-27 · Tag 11 · ELK fits on LM2, but starting it hurts
+
+ELK 9.5.7 on LM2 idles at < 2 % CPU and ≈ 3 GB RAM (Elasticsearch 1.5 GB with 1 GB heap, Kibana 1.1 GB, Logstash 0.5 GB). Kibana needs more than 1 GB, at a 1 GB limit it sat at 911 MiB. Pulling the images (≈ 2 GB compressed) and the first start pushed the load to 7.6 on the single vCPU; together with `unattended-upgrades` containerd timed out once and the pull had to be retried. Affects any restart before or during the live acceptance. Recommendation: pull images ahead of time, never restart the stack during a demo, and ask again for a second vCPU.
+
+## 2026-11-27 · Tag 11 · ELK traps from the slide setup
+
+Index names like `logs-lm2-system-2026.11.27` match Elasticsearch's built-in `logs-*-*` template and become data streams, which only accept `create`: Logstash needs `action => "create"`. On a single node every index stays yellow until replicas are 0 (`_component_template/logs@custom`). And without a `date` filter `@timestamp` is the time Filebeat read the line, which for backfilled logs is days off and breaks any root-cause timeline. All three are fixed in `zeiterfassung/logging/`.
+
 ## 2026-11-27 · Tag 11 · ELK is required, not optional
 
 The Tag 11 slides install a full ELK stack (Filebeat, Logstash, Elasticsearch, Kibana) on LM2 with separate indices per source, and the Projektabgabe checklist asks for "ELK Data Views, gespeicherte Suchen und Dashboards". STATUS still had "ELK vs Loki" open, and the 1-vCPU learning leaned towards Loki. It affects work package 11, LM2 sizing and the latency SLO (Elasticsearch is a CPU-heavy neighbour). Recommendation: decide ELK in an ADR, cap the Elasticsearch heap (e.g. 1 GB), run a single node without security extras where the lab allows, and ask the lecturer for a second vCPU on LM2.
