@@ -2,6 +2,14 @@
 
 Things we noticed along the way. Newest first. Each entry names the Tag it came up on and what it affects.
 
+## 2026-11-27 · Tag 11 · ELK is required, not optional
+
+The Tag 11 slides install a full ELK stack (Filebeat, Logstash, Elasticsearch, Kibana) on LM2 with separate indices per source, and the Projektabgabe checklist asks for "ELK Data Views, gespeicherte Suchen und Dashboards". STATUS still had "ELK vs Loki" open, and the 1-vCPU learning leaned towards Loki. It affects work package 11, LM2 sizing and the latency SLO (Elasticsearch is a CPU-heavy neighbour). Recommendation: decide ELK in an ADR, cap the Elasticsearch heap (e.g. 1 GB), run a single node without security extras where the lab allows, and ask the lecturer for a second vCPU on LM2.
+
+## 2026-11-27 · Tag 11 · 20.11 followed the A&C plan again
+
+The SAII module plan has "Save your Integration (ZeroTrust), Abgabe Härtungsmassnahmen" for 20.11.2026. The Tag 11 slides cover ELK, Kibana search, Use Cases and root-cause timelines, which is the A&C topic "Logs, Traces & Correlation". No Härtungsmassnahmen Abgabe was asked for. Recommendation: keep planning by the A&C plan, and ask the lecturer whether the Härtungsmassnahmen Abgabe still comes.
+
 ## 2026-11-27 · Tag 10 · The slides' availability SLO is stricter than the spec
 
 The Tag 10 slides give the Zeiterfassung SLO as "mindestens 99,5 Prozent pro Kalendermonat", measured as successful health checks, plus 95 % of stamp requests within 500 ms. The product spec says "99 % of requests successful and p95 < 500 ms over 30 days" and wants the exact numbers in an ADR, which doesn't exist yet. The Tag 10 Monitoring-Definition in abgaben already uses 99.5 % per calendar month. It affects the `ZeiterfassungDown`/error-rate alert thresholds and the error budget. Recommendation: write the SLO ADR with 99.5 % per calendar month and 500 ms p95 for `POST /stamp`, then align the spec's monitoring section.

@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-11-13
+Last updated: 2026-11-27
 
 This file owns the project work packages. Each Tag's own checklist lives in its `tagNN_…/README.md`; this file only links to it.
 
@@ -32,12 +32,14 @@ From the team's Grober Ablaufplan (Tag 8). Status: ✅ done · 🟡 partial · �
 | 09 | Recherche: A4 ready in abgaben; video still to record | [tag09](tag09_2026-11-06/README.md) |
 | 09 | Datenflussplan + Netzwerkplan v3: ready in abgaben, to hand in via Teams | [tag09](tag09_2026-11-06/README.md) |
 | 10 | Nachweis, Monitoring-Definition, Runbooks, Containerarchitektur, Netzwerkplan v4: ready in abgaben, to hand in via the Tag 10 Teams folder | [tag10](tag10_2026-11-13/README.md) |
+| 11 | Gespeicherte Suche + Root-Cause-Zeitleiste, ELK evidence, five Use Cases: open | [tag11](tag11_2026-11-20/README.md) |
+| – | Projektabgabe 09.01.2027: binding checklist (source, architecture, Inbetriebnahme, observability incl. ELK + Mattermost, security/recovery with RTO/RPO, incident report, handover, video ≤ 5 min) in `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf` | [tag11](tag11_2026-11-20/README.md) |
 
 ## Open decisions
 
 - Cluster on LM1/LM2: k3d (ADR-0001) vs whatever the Smartlearn project environment provides.
 - Registry product, and whether Argo CD on LM2 can reach GitHub.
-- ELK vs Loki for logs, depends on LM2 memory.
+- ELK vs Loki for logs: Tag 11 slides and the Projektabgabe checklist require ELK, see LEARNINGS 2026-11-27. Open is only whether it fits on LM2's 1 vCPU.
 - Monitoring on LM2: Docker Compose as in the Tag 10 demo, or Kubernetes (kube-prometheus-stack via Argo CD from `deploy/monitoring/`).
 
 ## Roadmap
@@ -47,7 +49,7 @@ The two module plans disagree, and the slides number days differently again. Dat
 | Date | Modulplan SAII HS2026 | Modulplan A&C (topic) |
 | --- | --- | --- |
 | 13.11.2026 (Tag 10, slides matched A&C) | Integration Mattermost in ELK (remote) | Metrics, SLOs & Grafana: 3 PromQL queries, dashboard, SLO, test alert |
-| 20.11.2026 | Save your Integration (ZeroTrust), Abgabe Härtungsmassnahmen | Logs, Traces & Correlation: saved search, root-cause timeline |
+| 20.11.2026 (Tag 11, slides matched A&C: ELK on LM2, Kibana search, Use Cases) | Save your Integration (ZeroTrust), Abgabe Härtungsmassnahmen | Logs, Traces & Correlation: saved search, root-cause timeline |
 | 27.11.2026 | Rückblick Härtung, Härtung implementieren (remote) | Incident Response & Mattermost: down → Mattermost → resolved, incident report, runbook |
 | 04.12.2026 | Test 2 / Reserve | Policy-as-Code & Resilience: policy, restore, risk list |
 | 11.12.2026 | Weihnachtsapéro | Test 2 & Projekt-Gate (RAG status) |

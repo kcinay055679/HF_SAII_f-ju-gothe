@@ -1,0 +1,74 @@
+# Tag 11 · 20.11.2026 · ELK, Log-Suche, Use Cases
+
+Source: `docs/General/TAG11 - 20.11.2026/Tag11_SAII_final.pdf`. Handed out the same day: `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf`, the binding checklist for the final Projektabgabe (see "Course material" in the Module README and `spec/STATUS.md`).
+
+## Ziel
+
+Place the Elastic Stack (Filebeat → Logstash → Elasticsearch → Kibana) next to Prometheus: Prometheus shows when a value goes off, ELK shows what the logs say. Install a central logging stack on LM2 with Docker Compose, keep system, Docker and app logs in separate indices, search them in Kibana through a Data View, and describe requirements as Use Cases (actor, goal, flow, result), both for the app and for monitoring. Theory blocks: ELK components, index vs Data View vs Data Stream, Use Cases, root causes and timelines.
+
+## Aufträge
+
+1. **Your turn, ELK on LM2**: "Installation und konfig auf LM2 zentralen Logging-Stack. Sammeln Sie Systemlogs und Docker-Logs und suchen diese anschliessend in Kibana."
+   - generate the ELK stack with AI ("KI lassen machen"), then review every generated config: `compose.yaml`, `filebeat.yml`, `logstash.conf`
+   - explain the data flow in your own words
+   - validate the Compose file, start the stack, check all four containers
+   - check the Elasticsearch indices that were created
+   - log in to LM 4× with a wrong admin password and find the failed logins in Kibana
+   - answer the Leitfragen: why the app gets its own index; what Filebeat does; what Logstash does; where the log documents are stored; index vs Data View; why the time range matters when searching
+   - control checklist: Elasticsearch on 9200, Kibana on 5601, Logstash API on 9600, Filebeat connected to Logstash, indices `logs-lm2-system-*`, `logs-lm2-docker-*`, `logs-zeiterfassung-*`, Data View `logs-*`
+2. **Logs in Kibana suchen**: Discover, pick the Data View, limit the time range to the error, filter by `service`, `level` or `message`, save the search with a meaningful name.
+3. **Your turn, Use Cases definieren**: five Use Cases for the Zeiterfassung, each with actor, goal and result. "Wichtig für nächstes mal Mattermost": the monitoring Use Cases feed the Mattermost alerting on the next Tag.
+4. **Kontrollierter Fehler auslösen und zeitlich erklären** (agenda items 9–10): trigger a controlled error, explain it along a timeline, hand in the saved search and the root-cause timeline. No slide details this beyond the agenda.
+
+Reference from the slides:
+
+```text
+Filebeat → Logstash:5044 → Elasticsearch:9200 → Kibana:5601   (Logstash API 9600)
+
+logs-zeiterfassung-*   app containers (Logstash: container name =~ /zeiterfassung/)
+logs-lm2-system-*      syslog, auth, kernel
+logs-lm2-docker-*      all other containers
+logs-*                 Data View over all sources
+
+service: "zeiterfassung" and level: "ERROR"
+event.action: "ssh-login" and event.outcome: "failure"
+container.name: "saii-zeiterfassung"
+```
+
+Monitoring Use Case example "5x Failed login alarmieren": ≥ 5 failed SSH logins from the same `source.ip` within 10 minutes between 20:00 and 06:00, grouped by `source.ip`, alert with host, IP, count, time and runbook to Mattermost via a protected webhook, Pending → Firing → Resolved. Nachweis: 4 attempts no alert, 5th attempt Mattermost alert, then Resolved.
+
+## Abgaben
+
+| Abgabe | Format | File name | Who | Channel | Deadline |
+| --- | --- | --- | --- | --- | --- |
+| Gespeicherte Suche + Root-Cause-Zeitleiste of the controlled error | not specified; Kibana screenshot/export + timeline PDF assumed | `f_you_goethe_26a_SAII_RootCause_Zeitleiste.pdf` (assumed) | group | not stated, Teams assumed | not stated, assumed end of lesson |
+| ELK installation evidence ("Kontroll- und Abgabecheckliste") | not specified; screenshots assumed | `f_you_goethe_26a_SAII_Nachweis_ELK_LM2.pdf` (assumed) | group | not stated, Teams assumed | not stated, assumed end of lesson |
+| Five Use Cases | not stated as an Abgabe; assumed input for Tag 12 | `f_you_goethe_26a_SAII_UseCases.pdf` (assumed) | group | – | before Tag 12 (assumed) |
+
+## Status
+
+- [ ] ELK stack generated, every config reviewed, Compose file validated
+- [ ] Stack running on LM2, all four containers up, ports 9200/5601/9600 answer
+- [ ] Indices `logs-lm2-system-*`, `logs-lm2-docker-*`, `logs-zeiterfassung-*` exist, Data View `logs-*` created
+- [ ] 4× wrong password on LM, failed logins found in Kibana
+- [ ] Leitfragen answered
+- [ ] Saved search with a meaningful name
+- [ ] Controlled error triggered and explained on a root-cause timeline
+- [ ] Five Use Cases (actor, goal, result), incl. monitoring Use Cases for Mattermost
+- [ ] Saved search + root-cause timeline handed in via Teams
+- [ ] ELK evidence handed in via Teams
+
+## Ergebnisse
+
+Nothing in `abgaben/tag11_2026-11-20/` yet.
+
+## Working files
+
+Drafts go to `work/`.
+
+## Erkenntnisse
+
+- Slides require ELK, and so does the Projektabgabe checklist ("ELK Data Views, gespeicherte Suchen und Dashboards"); our open decision was ELK vs Loki on 1 vCPU: see [LEARNINGS](../LEARNINGS.md).
+- The `logs-zeiterfassung-*` routing and the `service`/`level` search assume JSON logs from the app. App v1.5 has no structured logs yet (work package 04).
+- The lecturer's reference network plan (slide 20) uses other IPs than our VMs: LM1 .110.70, KL1 .110.60, LM2 .120.70, KL2 .120.110. Ours are verified in [NETWORK.md](../NETWORK.md) (LM1 .110.60, KL1 .110.70, LM2 .120.60, KL2 .120.70). It also puts PostgreSQL (5432), Logstash, Elasticsearch, Kibana and Mattermost all on LM2, and Kali→LM2 over HTTPS 3000/5601/8080.
+- The Projektabgabe checklist's Teams folder structure jumps from 04 to 06 (no 05).

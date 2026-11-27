@@ -8,6 +8,7 @@ Lecturer material in `docs/` that isn't a tracked Tag. Not committed.
 
 - `docs/General/Modulplan SAII HS2026.pdf`: SAII schedule, dates reliable, Tag numbers and topics not (see `spec/STATUS.md` roadmap)
 - `docs/General/Modulplan_HS26_SAII_A&C.pdf`: the A&C plan, matched the slides better from Tag 10 on
+- `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf`: binding checklist for the final Projektabgabe (09.01.2027) with the recommended Teams folder structure. Use it as the acceptance list for the whole project
 - `docs/General/HFI-Stundenplan_HS26-27v2.pdf`: school-wide Stundenplan
 - `docs/General/eth0 kali konfig.pdf`: Kali network setup guide (gateway in it is wrong, see `spec/NETWORK.md`)
 - `docs/General/TAG1 - 14.08.2026/` … `TAG6 - 16.10.2026/`: Tage before the start Tag 08 (Docker, Kubernetes, probes, RBAC, the Tag 6 reference Zeiterfassung), no Tag folders
