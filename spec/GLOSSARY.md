@@ -2,6 +2,8 @@
 
 A time-tracking service where people clock in, take breaks and clock out through a web page, delivered to a customer as the SAII HS2026 semester project and run there under monitoring and alerting.
 
+Study-process terms (Module, Tag, Auftrag, Abgabe, Lecturer, Team) are defined once in the parent [`HF_claude_steering/GLOSSARY.md`](../../../GLOSSARY.md).
+
 ## Language
 
 ### Tracking
@@ -81,17 +83,3 @@ A tester machine for GUI, functional and security tests. KL1 sits in the Entwick
 **Commit-to-Alert**:
 The full delivery and operations chain: commit on LM1, Git, CI, registry, GitOps deployment on LM2, telemetry, alert rule, Mattermost message.
 _Avoid_: pipeline (that is only the CI part)
-
-### Course
-
-**Tag**:
-One course day of SAII HS2026, numbered as on the lecturer's slides, which can differ from the module plan.
-_Avoid_: lesson, session, Lektion
-
-**Auftrag**:
-A task the lecturer gives on a Tag.
-_Avoid_: assignment, exercise, ticket
-
-**Abgabe**:
-A result handed in to the lecturer for an Auftrag, usually via Teams by the end of the lesson.
-_Avoid_: deliverable, submission (in file names)

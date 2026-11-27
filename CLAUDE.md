@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+This repo is the Module `modules/saii` of the steering repo `HF_claude_steering`. Start Claude in `HF_claude_steering/`, not here: the skills (`ingest-course-material`, `close-tag`) and the generic working agreement and glossary live there.
+
 ## What this repo is
 
 Team f_you_goethe's semester project for the SAII HS2026 course (HF): the "Kundenprojekt Zeiterfassung". The goal is a time-tracking app delivered Commit-to-Alert: LM1 → Git → CI → registry → Argo CD on LM2 → Prometheus/Grafana/ELK → Alertmanager → Mattermost.
@@ -17,29 +19,23 @@ Two repos (ADR-0007):
 - **Project repo** `git@github.com:kcinay055679/HF_SAII_f-ju-gothe.git` (this one): spec, Abgaben, diagrams.
 - **App repo** `git@github.com:kcinay055679/SAII_Zeiterfassung.git`, mounted as the submodule `zeiterfassung/`. It holds the app, the IaC (Kubernetes, Argo CD, monitoring, logging, policies, backup) and CI. Argo CD on LM2 watches its `deploy/` folder.
 
-Both repos are public. Clone with `git clone --recurse-submodules`. When changing app or IaC code: commit and push inside `zeiterfassung/` first, then commit the updated submodule pointer in the project repo.
+Both repos are public. Clone with `git clone --recurse-submodules` (or clone the parent). When changing app or IaC code: commit and push inside `zeiterfassung/` first, then commit the updated submodule pointer in the project repo, then the parent pointer lazily.
 
 ## Project tracking (`spec/`)
 
-Read `spec/WORKING-AGREEMENT.md` first: it describes how the user and Claude work together (workflow, conventions, what to ask for).
-
+Read the parent `WORKING-AGREEMENT.md` first (the process), then `spec/WORKING-AGREEMENT.md` (SAII-only parts: team, file naming, start Tag, Git).
 
 - `zeiterfassung-spec.md`: target product spec. Its "Baseline: app v1.4" section lists what the app has and what is missing.
 - `STATUS.md`: owns the 13 work packages from the team's Ablaufplan, open Abgaben, open decisions, and a roadmap of future dates. It links to day checklists and doesn't copy them.
 - `LEARNINGS.md`: dated findings, newest first, each tagged with the Tag it came up on.
-- `GLOSSARY.md`: canonical terms. Use **Person / Admin / Stamp / Action / Status / LM1 / LM2 / Kali / Tag / Auftrag / Abgabe**. Avoid User, Benutzer, Buchung and Stempelung in English text.
+- `GLOSSARY.md`: product terms. Use **Person / Admin / Stamp / Action / Status / LM1 / LM2 / Kali**. Avoid User, Benutzer, Buchung and Stempelung in English text. Tag / Auftrag / Abgabe are in the parent `GLOSSARY.md`.
 - `adr/`: ADRs `NNNN-slug.md`. A decision that flips (e.g. adding login, or PostgreSQL) gets a new ADR that supersedes the old one, not an edit of it.
 - `tagNN_YYYY-MM-DD/README.md`: one per course day from Tag 08 (project start) on. Sections: Ziel, Aufträge, Abgaben, Status checklist, Ergebnisse, Erkenntnisse. The day README owns its checklist. Drafts go into that day's `work/`.
 - `diagrams/`: living `.drawio` sources for the network plan and data flow plan, revised across Tage. Each Abgabe gets a PDF export of that day's version. draw.io PDFs embed their source in the `Subject` metadata, so a "lost" `.drawio` can be recovered with `pdfinfo`.
 - `NETWORK.md`: IP plan, firewall behaviour, and the known VM network problems with their fixes. Check it before touching VM networking.
 - `archive/`: superseded planning docs.
 
-Conventions:
-- **Tag numbering:** follows the lecturer's slides, not the module plans (they disagree). The folder name carries the date so they can't be confused.
-- **Folder pairs:** `spec/tagNN_…` and `abgaben/tagNN_…` always use the same name.
-- **Future Tage:** only create a new Tag folder once that day's slides are in `docs/`.
-- **When a Tag's work changes state:** update the day README checklist, `STATUS.md`, and `LEARNINGS.md` if something new was learned.
-- **Language:** tracking files are in English. Anything handed in (`abgaben/`) is in German.
+Tag numbering, folder pairs, when to create a Tag folder, tracking updates and language follow the parent `WORKING-AGREEMENT.md`. Course material that isn't a Tag is listed in `README.md`.
 
 ## App commands (`zeiterfassung/`)
 
