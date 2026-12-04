@@ -52,12 +52,13 @@ Slide 19 "Abgabe Tag 13": Restore-Protokoll mit gemessener Dauer · Vorher-Nachh
 
 ## Status
 
-- [x] Gruppenarbeit filled (draft): [`work/f_you_goethe_26a_SAII_Tag13_Gruppenarbeit_Backup.docx`](work/) Teil A Frage 1, Teil B complete. Open: Frage 2 and 3 per person (yellow placeholders), "zurück im Zimmer um", Stellvertretung in Aufgabe 6
+- [x] Gruppenarbeit filled: [`work/f_you_goethe_26a_SAII_Tag13_Gruppenarbeit_Backup.odt`](work/) (Yanick's parts done, the `.docx` is the older draft). Open: teammates' Frage 2/3, "zurück im Zimmer um". Aufgabe 6 "Speicherziel" still says LM2 pushes, now LM1 pulls
 - [ ] Gruppenarbeit summary PDF `f_you_goethe_26a_SAII_Tag13.pdf` (one A4) in Teams folder "Tag 13"
-- [ ] Backup script for the Zeiterfassung DB on LM2 (SQLite online backup, encrypted, copied to LM1), see [`spec.md`](spec.md)
+- [x] Backup, pull and restore scripts in `zeiterfassung/backup/` (app `b883fae`), tested locally on a throwaway instance with a stub `age`: backup, volume deleted, restore in 4 s, Stamp after the backup lost as expected
+- [ ] Backup set up on the VMs: age key, `age` on LM1/LM2, cron on both, LM1 read-only key on LM2 (steps in `zeiterfassung/backup/README.md`)
 - [ ] Restore-Test on LM2: two test Stamps before, controlled loss, restore, duration measured
 - [ ] Backup-/Restore-Protokoll with Vorher-Nachher-Beleg and RTO/RPO-Bewertung
-- [ ] Restore runbook in `zeiterfassung/monitoring/runbooks/`
+- [x] Restore runbook `zeiterfassung/monitoring/runbooks/zeiterfassung-restore.md`
 - [ ] Risikoliste updated
 - [ ] Lernliste in Teams
 - [ ] Spicker (2 × A4), not handed in
