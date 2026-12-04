@@ -57,23 +57,27 @@ Monitoring Use Case example "5x Failed login alarmieren": ≥ 5 failed SSH login
 Done on 27.11. (after the course day), by Claude over SSH and Tailscale.
 
 - [x] ELK stack generated (Claude Code), every config reviewed, Compose file validated: `zeiterfassung/logging/` (`compose.yaml`, `filebeat/filebeat.yml`, `logstash/pipeline/{logstash,20-ssh-auth}.conf`, `setup-kibana.sh`), `make elk-up`
-- [x] Stack running on LM2 as compose project `saii-elk`, all four containers up, ports 9200/5601/9600 answer, cluster green
-- [x] Indices `logs-lm2-system-*`, `logs-lm2-docker-*`, `logs-zeiterfassung-*` exist, Data View `logs-*` (default) plus one per index
-- [x] 4× wrong password over SSH from KL1 (192.168.110.70), found in Kibana with `user.name` and `source.ip`
-- [x] Leitfragen answered (in the Nachweis PDF)
-- [x] Saved search "LM2 SSH Failed Logins"
-- [x] Controlled error triggered and explained on a root-cause timeline, with its own saved search: `/data` read-only in the app container 09:55:23–10:02:23, saved search "Zeiterfassung Fehler (5xx, ERROR, WARNING)" (id `zeiterfassung-fehler`), Logstash now parses the app's access and error lines (`30-zeiterfassung-http.conf`)
-- [x] Five Use Cases (actor, goal, result), incl. monitoring Use Cases for Mattermost: 2 tool, 3 monitoring with the slide's extra rows
+- [x] Stack running on LM2 as compose project `saii-elk`, all four containers up, ports 9200/5601/9600 answer, cluster green (verified 04.12.: `nachweise/elk_kontrolle.txt`, Nachweis PDF table and Bild 1–2)
+- [x] Indices `logs-lm2-system-*`, `logs-lm2-docker-*`, `logs-zeiterfassung-*` exist, Data View `logs-*` (default) plus one per index (Nachweis PDF Bild 3)
+- [x] 4× wrong password over SSH from KL1 (192.168.110.70), found in Kibana with `user.name` and `source.ip` (auth.log lines 09:26–09:27 in `elk_kontrolle.txt`, Bild 4)
+- [x] Leitfragen answered (in the Nachweis PDF, all six checked 04.12.)
+- [x] Saved search "LM2 SSH Failed Logins" (Bild 4, `nachweise/04_kibana_saved_search_ssh_failed.png`)
+- [x] Controlled error triggered and explained on a root-cause timeline, with its own saved search: `/data` read-only in the app container 09:55:23–10:02:23, saved search "Zeiterfassung Fehler (5xx, ERROR, WARNING)" (id `zeiterfassung-fehler`), Logstash now parses the app's access and error lines (`30-zeiterfassung-http.conf`); timeline and saved search in the RootCause PDF
+- [x] Five Use Cases (actor, goal, result), incl. monitoring Use Cases for Mattermost: 2 tool, 3 monitoring with the slide's extra rows (UseCases PDF, also uploaded to Teams, identical). Superseded for alerting by Use Cases v2 on Tag 12, see LEARNINGS
 - [x] Saved search + root-cause timeline handed in via Teams (checked 04.12. against the Teams download, files identical)
 - [x] ELK evidence handed in via Teams (checked 04.12. against the Teams download, files identical)
+
+Closed 04.12.2026: all Aufträge done, all Abgaben handed in (Teams download verified)
 
 ## Ergebnisse
 
 [`abgaben/tag11_2026-11-20/`](../../abgaben/tag11_2026-11-20/)
 
-- `f_you_goethe_26a_SAII_Nachweis_ELK_LM2.pdf` + `nachweise/*.png`: ELK installation evidence and Leitfragen
-- `f_you_goethe_26a_SAII_RootCause_Zeitleiste.pdf` + `nachweise/rootcause/`: controlled error, saved search, root-cause timeline
-- `f_you_goethe_26a_SAII_UseCases.pdf`: five Use Cases, input for Tag 12 (Mattermost)
+All files below are handed in via Teams (folder `tag11_2026-11-20`, byte-identical to the Teams download, checked 04.12.2026). Nothing open.
+
+- `f_you_goethe_26a_SAII_Nachweis_ELK_LM2.pdf` + `nachweise/*.png` + `nachweise/elk_kontrolle.txt`: ELK installation evidence and Leitfragen
+- `f_you_goethe_26a_SAII_RootCause_Zeitleiste.pdf` + `nachweise/rootcause/` (screenshots, `ereignisse_lm2.txt`): controlled error, saved search, root-cause timeline
+- `f_you_goethe_26a_SAII_UseCases.pdf`: five Use Cases (v1), input for Tag 12 (Mattermost); not a required Abgabe, uploaded anyway
 
 ## Working files
 
@@ -88,4 +92,5 @@ Drafts go to [`work/`](work/).
 - URLs (over Tailscale): Kibana `http://192.168.120.60:5601` (no login), Elasticsearch `http://192.168.120.60:9200`, Logstash API `:9600`.
 - Elasticsearch security is off, like the lecturer's demo: 9200 and 5601 are open in dmz0 without login. Fine for the lab, a risk-list item before the acceptance.
 - The controlled error showed that `ZeiterfassungDown` misses a half-broken app and that `ZeiterfassungHighErrorRate` needs 5½ minutes to fire: see [LEARNINGS](../LEARNINGS.md).
+- The Abgaben table assumed the Use Cases aren't an Abgabe; they were uploaded to Teams anyway. Use Cases v1 can't all alert (no app login), so Tag 12 replaced them with v2.
 - Loki would be lighter on LM2, but neither the slides nor the Projektabgabe checklist mention it. Only the lecturer can allow it.

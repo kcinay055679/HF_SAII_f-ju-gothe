@@ -67,21 +67,21 @@ All go into a new folder "Tag12" in the team's Teams project folder.
 
 ## Status
 
-- [x] Mattermost on LM2 (Compose, PostgreSQL, volumes, port 8065), Admin, team `SAII`, channel `alerts`, restart survives
-- [x] Incoming Webhook created, URL kept as a secret, test message with HTTP 200
-- [x] Grafana Contact Point + Notification Policy (`environment=dmz`, `team=saii`), default policy kept
-- [x] Service down → Firing → Recovery → Resolved in Mattermost
-- [x] Kibana rule ≥ 3 failed SSH logins in 5 min with webhook connector, message with host, user, source IP, time, runbook link
-- [x] Failed SSH logins triggered, alarm and recovery documented
-- [x] All five Use Cases alert in Mattermost
-- [x] Incident Report with timeline and evidence, improved runbook (`zeiterfassung-errors.md`, app `172b231`), webhooks documented without secrets
+- [x] Mattermost on LM2 (Compose, PostgreSQL, volumes, port 8065), Admin, team `SAII`, channel `alerts`, restart survives (audit 04.12.: Mattermost Grafana Nachweis PDF, `nachweise/01_*`, `02_*restart_test.txt`)
+- [x] Incoming Webhook created, URL kept as a secret, test message with HTTP 200 (audit 04.12.: `nachweise/03_webhook_test_http_status.txt`, `05_*_maskiert.png`, no `/hooks/<token>` in any Abgabe)
+- [x] Grafana Contact Point + Notification Policy (`environment=dmz`, `team=saii`), default policy kept (audit 04.12.: `nachweise/41_*_export.txt`, `42_*`, `43_*`)
+- [x] Service down → Firing → Recovery → Resolved in Mattermost (audit 04.12.: P1, `nachweise/10_*`, `11_*`)
+- [x] Kibana rule ≥ 3 failed SSH logins in 5 min with webhook connector, message with host, user, source IP, time, runbook link (audit 04.12.: ELK Nachweis PDF, "Anzahl > 2 in 5 Minuten", `nachweise/13_*`, `31_*`)
+- [x] Failed SSH logins triggered, alarm and recovery documented (audit 04.12.: P2, four logins as `saii-angreifer`, `nachweise/12_*`, `14_*`, `15_*`)
+- [x] All five Use Cases alert in Mattermost (audit 04.12.: UC-A to UC-E with Firing/Resolved times in the Use Cases v2 PDF, `nachweise/60_mattermost_alerts_alle_posts.txt`)
+- [x] Incident Report with timeline and evidence, improved runbook (`zeiterfassung-errors.md`, app `172b231`), webhooks documented without secrets (audit 04.12.: Incident Report PDF has Symptom, Zeitlinie, Belege, Root Cause, Runbook, Verbesserung; commit `172b231` changes `monitoring/runbooks/zeiterfassung-errors.md`)
 - [x] Use Cases v2 (five alerting Use Cases with their proof runs)
 - [x] Video script for the VideoProof: [`work/video-drehbuch.md`](work/video-drehbuch.md)
 - [x] Use Cases v2 handed in via Teams (checked 04.12. against the Teams download, files identical)
 - [x] Nachweis Mattermost + Grafana handed in via Teams (checked 04.12. against the Teams download, files identical)
 - [x] Nachweis ELK → Mattermost handed in via Teams (checked 04.12. against the Teams download, files identical)
 - [x] Incident Report handed in via Teams (checked 04.12. against the Teams download, files identical)
-- [ ] VideoProof (max 1 min per person) recorded and handed in via Teams
+- [ ] VideoProof (max 1 min per person) recorded and handed in via Teams: open, the 04.12. Teams download has no video file. Due "auf das nächste Mal" (04.12.). Script ready in [`work/video-drehbuch.md`](work/video-drehbuch.md)
 
 ## Ergebnisse
 
@@ -91,7 +91,9 @@ All go into a new folder "Tag12" in the team's Teams project folder.
 - `f_you_goethe_26a_SAII_Nachweis_ELK_Mattermost.pdf`: Auftrag 2, research incl. licence, SSH rule, connector without secret, P2 alarm and recovery, search proof
 - `f_you_goethe_26a_SAII_UseCases_v2.pdf`: the five alerting Use Cases with proof runs
 - `f_you_goethe_26a_SAII_Incident_Report.pdf`: P3 (`/data` read-only) in the slides' structure, webhook handling
-- `nachweise/`: screenshots and redacted text evidence, listed in [`work/handoff.md`](work/handoff.md)
+- `nachweise/`: 40 screenshots and redacted text evidence (Mattermost install and restart, webhook test, Grafana contact point and policy export, Kibana rules and connector, P1–P4 runs, all 21 `alerts` posts), listed in [`work/handoff.md`](work/handoff.md)
+
+Handed in: all 4 PDFs and all 40 `nachweise/` files are in the Teams folder Tag12 (byte-identical with the Teams download, checked 04.12.). Not handed in: VideoProof (no video in Teams).
 
 ## Working files
 

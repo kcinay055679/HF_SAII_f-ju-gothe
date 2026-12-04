@@ -33,22 +33,28 @@ Group work is allowed, but every member has to rebuild everything in their own e
 
 ## Status
 
-- [x] Team formed: f_you_goethe (whether it was sent via Teams isn't recorded)
-- [x] Netzwerkplan v1, hand-drawn photo
-- [ ] Netzwerkplan v1 as `.drawio` + PDF (superseded by v2 on Tag 09)
-- [x] Datenflussplan: in `abgaben/tag09_2026-11-06/` together with Tag 09 (not handed in via Teams yet)
-- [x] Grober Ablaufplan
-- [~] Git set up for the team: project repo `HF_SAII_f-ju-gothe` + app repo `SAII_Zeiterfassung` (submodule), cloned on LM1. Members still need write access
+- [x] Team formed and registered: f_you_goethe, 26a. The lecturer only creates a team's Teams group once the team has sent its members (Tag 9 slides), and our Teams group holds the Abgaben folders for Tag 8 to 12 (Teams download, 04.12.)
+- [x] Netzwerkplan v1, hand-drawn photo: `Bild-20261030-141717-cd69c3cf_3898.jpeg`, byte-identical in the Teams folder "Abgaben Tag8"
+- [x] Netzwerkplan v1 as `.drawio` + PDF: superseded, not redone. The first drawio version (`abgaben/tag09_2026-11-06/f_you_goethe-Netzwerkplan.drawio.pdf`, v2) and v3 were handed in in the Teams folder "Abgaben Tag9" (byte-identical, 04.12.)
+- [x] Datenflussplan: one plan for Tag 8 and Tag 9 (see [spec.md](spec.md)), `abgaben/tag09_2026-11-06/f_you_goethe_26a_SAII_Datenflussplan.drawio` + `.pdf`, byte-identical in the Teams folder "Abgaben Tag9". It covers commit to alert, login, stamping, Admin access, storage locations and open assumptions
+- [x] Grober Ablaufplan: `f_you_goethe_grober-ablaufplan.pdf`, byte-identical in the Teams folder "Abgaben Tag8"
+- [x] Git set up: project repo `HF_SAII_f-ju-gothe` + app repo `SAII_Zeiterfassung` (submodule), cloned on LM1. Write access for the other members isn't part of the Tag 8 Abgabe; on 04.12. both repos still had only the owner as collaborator and no open invitations (`gh api .../collaborators`). Tracked in STATUS work package 02
+
+Closed 04.12.2026: all Aufträge done, all Abgaben handed in (Teams download verified)
 
 ## Ergebnisse
 
-Remaining work is specified in [spec.md](spec.md).
+Remaining work was specified in [spec.md](spec.md); all of it is covered except member write access (STATUS work package 02).
 
-[`abgaben/tag08_2026-10-30/`](../../abgaben/tag08_2026-10-30/)
+[`abgaben/tag08_2026-10-30/`](../../abgaben/tag08_2026-10-30/), both handed in via Teams ("Abgaben Tag8"):
 
-- `Bild-20261030-141717-cd69c3cf_3898.jpeg`: Netzwerkplan v1, hand-drawn
+- `Bild-20261030-141717-cd69c3cf_3898.jpeg`: Netzwerkplan v1, hand-drawn (zones, LM1, Git, CI, registry, LM2 cluster with monitoring and Mattermost webhook)
 - `f_you_goethe_grober-ablaufplan.pdf`: Ablaufplan with 13 work packages
+
+Handed in with Tag 09 ([`abgaben/tag09_2026-11-06/`](../../abgaben/tag09_2026-11-06/), Teams "Abgaben Tag9"): the Datenflussplan and the drawio Netzwerkplan that replace the missing Tag 8 originals.
 
 ## Erkenntnisse
 
 - Day numbering differs from the module plans, see [LEARNINGS](../LEARNINGS.md).
+- The Teams folder "Abgaben Tag8" is named "Datenfluss, Netzwerkplan v1 & Grober Ablaufplan" but holds no Datenflussplan; it sits in "Abgaben Tag9". If the lecturer looks for it under Tag 8, point to Tag 9.
+- The Ablaufplan file name `f_you_goethe_grober-ablaufplan.pdf` doesn't follow the asked `Teamname_Klasse_SAII_AblaufProjekt.xyz`. Already handed in, not worth resubmitting.

@@ -41,28 +41,32 @@ SLO example from the slides (Zeiterfassung): availability SLI = successful healt
 
 ## Status
 
-- [x] Monitoring stack running on LM2: `docker-compose.yml` at the root of the app repo runs the app (v1.5) + Prometheus + Node Exporter + Grafana, cloned to `~/SAII_Zeiterfassung` on LM2. Docker 29.1.3 from the Ubuntu repos
-- [x] Targets `lm2-node`, `prometheus`, `zeiterfassung` UP (verified via API)
+- [x] Monitoring stack running on LM2: `docker-compose.yml` at the root of the app repo runs the app (v1.5) + Prometheus + Node Exporter + Grafana, cloned to `~/SAII_Zeiterfassung` on LM2. Docker 29.1.3 from the Ubuntu repos. Rechecked 04.12.: Nachweis PDF table + Bild 1/2, commit `daf298f`
+- [x] Targets `lm2-node`, `prometheus`, `zeiterfassung` UP (verified via API; Bild 1 `01_prometheus_targets_up.png`)
 - [x] Screenshots (taken by Claude with headless Chromium over Tailscale, 13.11.): targets UP, dashboard under RAM + CPU load, alert `LM2NodeDown` pending → firing → resolved, dashboard afterwards. Combined in `Nachweis_Monitoring_LM2.pdf`, raw PNGs in `nachweise/`
-- [x] CPU panel + alert `LM2HighCpuUsage`
-- [x] Extra metric root filesystem free % + alert `LM2RootFilesystemLow` + runbook
+- [x] CPU panel + alert `LM2HighCpuUsage` (rule in `zeiterfassung/monitoring/prometheus/`, panels on Bild 2)
+- [x] Extra metric root filesystem free % + alert `LM2RootFilesystemLow` + runbook (`Runbooks.pdf`, `lm2-root-filesystem-low.md`)
 - [x] Beyond the Auftrag: app `/metrics`, app panels (requests, 5xx, p95 of `/stamp`) and alerts `ZeiterfassungDown`, `ZeiterfassungHighErrorRate`, `ZeiterfassungSlowStamps` (latency SLO from the slides), one German runbook per alert in `monitoring/runbooks/`
 - [x] Monitoring definition (SLI/SLO, metrics and logs per system incl. Kali, dashboard, alerts, open points): `Monitoring_Definition.pdf`, source `work/monitoring-definition.typ`
-- [x] Runbooks for all 7 alerts: `Runbooks.pdf`, generated from `zeiterfassung/monitoring/runbooks/` by `work/runbooks-to-typst.py`
+- [x] Runbooks for all 7 alerts: `Runbooks.pdf`, generated from `zeiterfassung/monitoring/runbooks/` by `work/runbooks-to-typst.py` (rechecked 04.12.: 7 runbooks in the PDF; the app repo has 9 now, `lm2-ssh-failed-logins` and `zeiterfassung-unhealthy` came with Tag 11/12)
 - [x] Container architecture (Ist: Compose on LM2, Ziel: Kubernetes namespaces): `.drawio` + PDF, source [`spec/diagrams/container-architektur.drawio`](../diagrams/container-architektur.drawio)
 - [x] Network plan v4 (monitoring running, ports 8080/9090/9100/3000 verified lan0 → dmz0): `.drawio` + PDF
-- [x] Tag 10 folder in Teams created and filled (checked 04.12. against the Teams download, files identical)
+- [x] Tag 10 folder in Teams created and filled (checked 04.12. against the Teams download: all 14 files of `abgaben/tag10_2026-11-13/` incl. 7 PNGs byte-identical with `cmp`)
+- [x] Testbesprechung: talk with the lecturer, produces nothing to hand in
+
+Closed 04.12.2026: all Aufträge done, all Abgaben handed in (Teams download verified)
 
 ## Ergebnisse
 
 [`abgaben/tag10_2026-11-13/`](../../abgaben/tag10_2026-11-13/)
 
-- `f_you_goethe_26a_SAII_Nachweis_Monitoring_LM2.pdf` + `nachweise/*.png`: Your-turn evidence
-- `f_you_goethe_26a_SAII_Monitoring_Definition.pdf`: what we monitor, metrics vs logs
-- `f_you_goethe_26a_SAII_Runbooks.pdf`: one runbook per alert
-- `f_you_goethe_26a_SAII_Containerarchitektur.drawio` + `.pdf`
-- `f_you_goethe_26a_SAII_Netzwerkplan_v4.drawio` + `.pdf`
-- nothing handed in via Teams yet
+- `f_you_goethe_26a_SAII_Nachweis_Monitoring_LM2.pdf` (5 pages): Your-turn evidence, Auftrag → Nachweis table plus 7 screenshots
+- `nachweise/01…07_*.png`: the raw screenshots (targets UP, dashboard under load, `LM2NodeDown` pending/firing/target down/resolved, dashboard afterwards)
+- `f_you_goethe_26a_SAII_Monitoring_Definition.pdf` (2 pages): SLI/SLO, metrics vs logs per system incl. Kali
+- `f_you_goethe_26a_SAII_Runbooks.pdf` (2 pages): one runbook per alert, 7 alerts
+- `f_you_goethe_26a_SAII_Containerarchitektur.drawio` + `.pdf`: Ist (Compose on LM2) and Ziel (Kubernetes)
+- `f_you_goethe_26a_SAII_Netzwerkplan_v4.drawio` + `.pdf`: network plan with monitoring running
+- all of it handed in via Teams, folder `tag10_2026-11-13` (byte-identical in the Teams download, checked 04.12.)
 
 ## Working files
 
