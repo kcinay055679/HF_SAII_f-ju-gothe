@@ -2,6 +2,10 @@
 
 Things we noticed along the way. Newest first. Each entry names the Tag it came up on and what it affects.
 
+## 2026-12-04 · Tag 13 · Test 2 date unclear
+
+The SAII Modulplan puts Test 2 on 04.12., the A&C plan on 11.12. The Tag 13 slides only describe Test 2 (format, scope, Spicker) and give a "Testvorbereitung" Auftrag, but the Gruppenarbeit sheet says the exam is running in the classroom while the group works outside. So part of the class writes it on 04.12. Affects the Spicker and Lernliste timing. Recommendation: Yanick confirms with the lecturer whether he has written Test 2 already or writes it on 11.12.
+
 ## 2026-12-04 · Tag 12 · The error-rate alert fires after the fix
 
 In the Tag 12 incident run (`/data` read-only for 1 min 52 s, fixed along the runbook) the Kibana 5xx rule alerted in Mattermost after 53 s and the new blackbox alert on `/health` after 1 min 41 s, but `ZeiterfassungHighErrorRate` (5-minute rate plus `for: 5m`) only fired 4 min after the fix and resolved 9 min after it. An on-call person would get a fresh Firing for a problem that's already gone. It affects the Incident Report and the acceptance demo. Recommendation: shorten that rule's window or drop it in favour of the `/health` alert and the Kibana rule.
