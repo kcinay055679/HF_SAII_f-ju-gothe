@@ -67,13 +67,13 @@ All go into a new folder "Tag12" in the team's Teams project folder.
 
 ## Status
 
-- [ ] Mattermost on LM2 (Compose, PostgreSQL, volumes, port 8065), Admin, team `SAII`, channel `alerts`, restart survives
-- [ ] Incoming Webhook created, URL kept as a secret, test message with HTTP 200
-- [ ] Grafana Contact Point + Notification Policy (`environment=dmz`, `team=saii`), default policy kept
-- [ ] Service down → Firing → Recovery → Resolved in Mattermost
-- [ ] Kibana rule ≥ 3 failed SSH logins in 5 min with webhook connector, message with host, user, source IP, time, runbook link
-- [ ] Failed SSH logins triggered, alarm and recovery documented
-- [ ] All five Use Cases alert in Mattermost
+- [x] Mattermost on LM2 (Compose, PostgreSQL, volumes, port 8065), Admin, team `SAII`, channel `alerts`, restart survives
+- [x] Incoming Webhook created, URL kept as a secret, test message with HTTP 200
+- [x] Grafana Contact Point + Notification Policy (`environment=dmz`, `team=saii`), default policy kept
+- [x] Service down → Firing → Recovery → Resolved in Mattermost
+- [x] Kibana rule ≥ 3 failed SSH logins in 5 min with webhook connector, message with host, user, source IP, time, runbook link
+- [x] Failed SSH logins triggered, alarm and recovery documented
+- [x] All five Use Cases alert in Mattermost
 - [ ] Incident Report with timeline and evidence, improved runbook, webhooks documented without secrets
 - [ ] Nachweis Mattermost + Grafana handed in via Teams
 - [ ] Nachweis ELK → Mattermost handed in via Teams
@@ -82,7 +82,7 @@ All go into a new folder "Tag12" in the team's Teams project folder.
 
 ## Ergebnisse
 
-Nothing in `abgaben/tag12_2026-11-27/` yet.
+Evidence (screenshots and redacted text) in `abgaben/tag12_2026-11-27/nachweise/`, listed in [`work/handoff.md`](work/handoff.md). The PDFs are not written yet.
 
 ## Working files
 
@@ -94,3 +94,6 @@ Drafts go to [`work/`](work/). Spec for this Tag: [`spec.md`](spec.md).
 - The Kibana webhook connector needs a Gold licence or a trial; our ELK runs the basic licence. A trial started now ends before the acceptance on 09.01.2027: see [LEARNINGS](../LEARNINGS.md).
 - Use Cases 1–3 from Tag 11 need a login the app doesn't have, and UC1/UC2 are app functions, not alarms. Decided 04.12.: replace them by alerting Use Cases (see [`spec.md`](spec.md)).
 - The slide text says Grafana integration "Webhook", the demo screenshot uses "Slack" with the Mattermost URL. Both work, Mattermost accepts Slack-compatible payloads.
+- 04.12.: Mattermost, Grafana and Kibana alerting run on LM2, all five alerting Use Cases fired and resolved in `alerts` (P1–P4). Details, times and alert texts: [`work/handoff.md`](work/handoff.md).
+- In the incident run the Kibana 5xx rule alerted after 53 s, the new `/health` alert after 1 min 41 s, and `ZeiterfassungHighErrorRate` only 4 min after the fix: see [LEARNINGS](../LEARNINGS.md).
+- Kibana 9.5's webhook connector keeps the URL in plain config, not as a secret, and Grafana's webhook URL isn't a secure field either: see [LEARNINGS](../LEARNINGS.md).

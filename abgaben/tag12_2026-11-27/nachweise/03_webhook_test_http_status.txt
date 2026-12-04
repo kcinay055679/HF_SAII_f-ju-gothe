@@ -1,0 +1,4 @@
+$ date +%T; curl -sS -o /dev/null -w ... -H Content-Type:application/json -d {...} "$MATTERMOST_WEBHOOK_URL"
+HTTP 200 in 0.010302s
+response body: ok
+sent at 04.12.2026 10:53:14

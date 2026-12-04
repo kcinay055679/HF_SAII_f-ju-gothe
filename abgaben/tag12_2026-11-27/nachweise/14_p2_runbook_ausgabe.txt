@@ -1,0 +1,6 @@
+### 11:12:38 Prüfschritt 2: erfolgreiche Logins derselben Quell-IP (letzte 15 min)
+  success 5 [('vmadmin', 5)]
+  failure 4 [('saii-angreifer', 4)]
+### 11:12:38 Prüfschritt 4: auth.log und who
+5
+### Einordnung: 192.168.110.70 = KL1 / Tailscale-Tunnel (eigener kontrollierter Test, logger-Marke tag12-p2). Massnahme: keine Sperre, dokumentieren.

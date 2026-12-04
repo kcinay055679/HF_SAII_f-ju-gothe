@@ -1,0 +1,4 @@
+status: ok connector: saii-mattermost 
+sent at 04.12.2026 10:56:28
+saii-ssh-failed-logins LM2 SSH-Fehlversuche True ok [2] source.ip
+saii-app-5xx Zeiterfassung Serverfehler (ELK) True ok [4] url.path

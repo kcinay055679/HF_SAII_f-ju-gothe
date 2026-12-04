@@ -1,0 +1,29 @@
+$ docker compose config grafana (environment, webhook redacted)
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: saii-demo
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SERVER_ROOT_URL: http://192.168.120.60:3000
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      MATTERMOST_WEBHOOK_URL: http://192.168.120.60:8065/hooks/<REDACTED>
+      TZ: Europe/Zurich
+    image: grafana/grafana:12.0.2
+
+$ docker compose ps
+NAME                     IMAGE                            STATUS
+saii-blackbox-exporter   prom/blackbox-exporter:v0.29.1   Up 6 minutes
+saii-grafana             grafana/grafana:12.0.2           Up 5 minutes
+saii-node-exporter       prom/node-exporter:v1.9.1        Up 2 weeks
+saii-prometheus          prom/prometheus:v3.5.0           Up 6 minutes
+zeiterfassung            zeiterfassung:1.5                Up 2 weeks (healthy)
+
+$ docker compose -f logging/compose.yaml ps
+NAME                 IMAGE                                                 STATUS
+saii-elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:9.5.7   Up 7 days (healthy)
+saii-filebeat        docker.elastic.co/beats/filebeat:9.5.7                Up 7 days
+saii-kibana          docker.elastic.co/kibana/kibana:9.5.7                 Up 3 minutes
+saii-logstash        docker.elastic.co/logstash/logstash:9.5.7             Up 7 days
+
+$ ls -l .env mattermost/.env logging/.env
+-rw------- 1 vmadmin vmadmin  83 Dec  4 10:52 .env
+-rw------- 1 vmadmin vmadmin  87 Dec  4 10:50 logging/.env
+-rw------- 1 vmadmin vmadmin 199 Dec  4 10:50 mattermost/.env

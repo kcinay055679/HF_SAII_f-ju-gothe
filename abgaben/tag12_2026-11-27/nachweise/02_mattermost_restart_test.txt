@@ -1,0 +1,36 @@
+### 10:56:35 before
+fk8qsofny38ejm6n4bt74jupae: calls (calls@localhost)
+8ejcr6cp1bgnjc9pf6upg9x9bh: saii-admin (saii-admin@example.com)
+n6norswtpby1trr8f645tjsbnw: system-bot (system-bot@localhost)
+saii
+off-topic
+town-square
+alerts
+### 10:56:35 docker compose -f mattermost/compose.yaml down && up -d
+ Container saii-mattermost  Stopped
+ Container saii-mattermost  Removed
+ Container saii-mattermost-db  Stopped
+ Container saii-mattermost-db  Removed
+ Network saii-mattermost_mattermost  Removed
+ Container saii-mattermost-db  Started
+ Container saii-mattermost-db  Healthy
+ Container saii-mattermost  Started
+### 10:57:04 after
+NAME                 IMAGE                                       STATUS                             PORTS
+saii-mattermost      mattermost/mattermost-team-edition:12.1.1   Up 16 seconds (health: starting)   8067/tcp, 0.0.0.0:8065->8065/tcp, [::]:8065->8065/tcp, 8074/tcp
+saii-mattermost-db   postgres:17.12-alpine                       Up 27 seconds (healthy)            5432/tcp
+fk8qsofny38ejm6n4bt74jupae: calls (calls@localhost)
+8ejcr6cp1bgnjc9pf6upg9x9bh: saii-admin (saii-admin@example.com)
+n6norswtpby1trr8f645tjsbnw: system-bot (system-bot@localhost)
+saii
+off-topic
+town-square
+alerts
+incoming webhooks:
+  saii-alerts -> channel id e66in8r1c38j9djb9rdh47r7xy (id redacted)
+saii-mattermost_mattermost-client-plugins
+saii-mattermost_mattermost-config
+saii-mattermost_mattermost-data
+saii-mattermost_mattermost-logs
+saii-mattermost_mattermost-plugins
+saii-mattermost_postgres-data

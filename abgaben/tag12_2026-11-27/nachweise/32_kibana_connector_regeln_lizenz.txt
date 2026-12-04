@@ -1,0 +1,145 @@
+{
+  "id": "saii-mattermost",
+  "name": "Mattermost alerts",
+  "config": {
+    "url": "http://192.168.120.60:8065/hooks/<REDACTED>",
+    "method": "post",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "hasAuth": false,
+    "authType": null
+  },
+  "connector_type_id": ".webhook",
+  "is_preconfigured": false,
+  "is_deprecated": false,
+  "is_missing_secrets": false,
+  "is_system_action": false,
+  "is_connector_type_deprecated": false,
+  "auth_mode": "shared"
+}
+{
+  "id": "saii-ssh-failed-logins",
+  "name": "LM2 SSH-Fehlversuche",
+  "rule_type_id": ".es-query",
+  "schedule": {
+    "interval": "1m"
+  },
+  "enabled": true,
+  "tags": [
+    "saii",
+    "mattermost"
+  ],
+  "params": {
+    "searchType": "esQuery",
+    "index": [
+      "logs-lm2-system-*"
+    ],
+    "timeField": "@timestamp",
+    "esQuery": "{\"query\": {\"bool\": {\"filter\": [{\"query_string\": {\"query\": \"event.action:\\\"ssh-login\\\" AND event.outcome:\\\"failure\\\"\"}}]}}}",
+    "size": 10,
+    "threshold": [
+      2
+    ],
+    "thresholdComparator": ">",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "aggType": "count",
+    "groupBy": "top",
+    "termField": "source.ip",
+    "termSize": 10,
+    "excludeHitsFromPreviousRun": false
+  },
+  "actions": [
+    {
+      "group": "query matched",
+      "connector": "saii-mattermost",
+      "frequency": {
+        "summary": false,
+        "notify_when": "onActionGroupChange",
+        "throttle": null
+      },
+      "body": {
+        "username": "Kibana",
+        "text": ":red_circle: **FIRING** · **LM2 SSH-Fehlversuche** · Priorität warning\n**Was:** mindestens 3 fehlgeschlagene SSH-Logins derselben Quell-IP auf LM2 in 5 Minuten\n**Wo:** LM2, Umgebung dmz\n**Gruppe (source.ip):** {{alert.id}} · **Anzahl:** {{context.value}} in 5 Minuten (Schwelle ≥ 3)\n**Zeit:** {{#FormatDate}}{{context.date}}; Europe/Zurich; DD.MM.YYYY HH:mm:ss{{/FormatDate}}\n**Treffer:**\n{{#context.hits}}- {{#FormatDate}}{{_source.@timestamp}}; Europe/Zurich; DD.MM.YYYY HH:mm:ss{{/FormatDate}} · Host {{_source.host.name}} · Person {{_source.user.name}} · Quell-IP {{_source.source.ip}}\n{{/context.hits}}\n**Nächster Schritt:** Runbook abarbeiten. [Runbook](https://github.com/kcinay055679/SAII_Zeiterfassung/blob/main/monitoring/runbooks/lm2-ssh-failed-logins.md) · [Kibana]({{context.link}})"
+      }
+    },
+    {
+      "group": "recovered",
+      "connector": "saii-mattermost",
+      "frequency": {
+        "summary": false,
+        "notify_when": "onActionGroupChange",
+        "throttle": null
+      },
+      "body": {
+        "username": "Kibana",
+        "text": ":large_green_circle: **RESOLVED** · **LM2 SSH-Fehlversuche**\n**Gruppe (source.ip):** {{alert.id}} · keine Häufung mehr in den letzten 5 Minuten\n**Zeit:** {{#FormatDate}}{{date}}; Europe/Zurich; DD.MM.YYYY HH:mm:ss{{/FormatDate}}\n[Runbook](https://github.com/kcinay055679/SAII_Zeiterfassung/blob/main/monitoring/runbooks/lm2-ssh-failed-logins.md)"
+      }
+    }
+  ]
+}
+{
+  "id": "saii-app-5xx",
+  "name": "Zeiterfassung Serverfehler (ELK)",
+  "rule_type_id": ".es-query",
+  "schedule": {
+    "interval": "1m"
+  },
+  "enabled": true,
+  "tags": [
+    "saii",
+    "mattermost"
+  ],
+  "params": {
+    "searchType": "esQuery",
+    "index": [
+      "logs-zeiterfassung-*"
+    ],
+    "timeField": "@timestamp",
+    "esQuery": "{\"query\": {\"bool\": {\"filter\": [{\"query_string\": {\"query\": \"service.name:\\\"zeiterfassung\\\" AND http.response.status_code:>=500\"}}]}}}",
+    "size": 10,
+    "threshold": [
+      4
+    ],
+    "thresholdComparator": ">",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "aggType": "count",
+    "groupBy": "top",
+    "termField": "url.path",
+    "termSize": 10,
+    "excludeHitsFromPreviousRun": false
+  },
+  "actions": [
+    {
+      "group": "query matched",
+      "connector": "saii-mattermost",
+      "frequency": {
+        "summary": false,
+        "notify_when": "onActionGroupChange",
+        "throttle": null
+      },
+      "body": {
+        "username": "Kibana",
+        "text": ":red_circle: **FIRING** · **Zeiterfassung Serverfehler (ELK)** · Priorität warning\n**Was:** mindestens 5 Antworten mit Status 5xx auf demselben Pfad in 5 Minuten, Personen können evtl. nicht stempeln\n**Wo:** LM2, Umgebung dmz\n**Gruppe (url.path):** {{alert.id}} · **Anzahl:** {{context.value}} in 5 Minuten (Schwelle ≥ 5)\n**Zeit:** {{#FormatDate}}{{context.date}}; Europe/Zurich; DD.MM.YYYY HH:mm:ss{{/FormatDate}}\n**Treffer:**\n{{#context.hits}}- {{#FormatDate}}{{_source.@timestamp}}; Europe/Zurich; DD.MM.YYYY HH:mm:ss{{/FormatDate}} · {{_source.http.request.method}} {{_source.url.path}} → {{_source.http.response.status_code}}\n{{/context.hits}}\n**Nächster Schritt:** Runbook abarbeiten. [Runbook](https://github.com/kcinay055679/SAII_Zeiterfassung/blob/main/monitoring/runbooks/zeiterfassung-errors.md) · [Kibana]({{context.link}})"
+      }
+    },
+    {
+      "group": "recovered",
+      "connector": "saii-mattermost",
+      "frequency": {
+        "summary": false,
+        "notify_when": "onActionGroupChange",
+        "throttle": null
+      },
+      "body": {
+        "username": "Kibana",
+        "text": ":large_green_circle: **RESOLVED** · **Zeiterfassung Serverfehler (ELK)**\n**Gruppe (url.path):** {{alert.id}} · keine Häufung mehr in den letzten 5 Minuten\n**Zeit:** {{#FormatDate}}{{date}}; Europe/Zurich; DD.MM.YYYY HH:mm:ss{{/FormatDate}}\n[Runbook](https://github.com/kcinay055679/SAII_Zeiterfassung/blob/main/monitoring/runbooks/zeiterfassung-errors.md)"
+      }
+    }
+  ]
+}
+
+# GET _license
+{'status': 'active', 'type': 'trial', 'issue_date': '2026-12-04T09:55:54.602Z', 'expiry_date': '2027-01-03T09:55:54.602Z'}

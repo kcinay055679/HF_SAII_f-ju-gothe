@@ -2,6 +2,14 @@
 
 Things we noticed along the way. Newest first. Each entry names the Tag it came up on and what it affects.
 
+## 2026-12-04 · Tag 12 · The error-rate alert fires after the fix
+
+In the Tag 12 incident run (`/data` read-only for 1 min 52 s, fixed along the runbook) the Kibana 5xx rule alerted in Mattermost after 53 s and the new blackbox alert on `/health` after 1 min 41 s, but `ZeiterfassungHighErrorRate` (5-minute rate plus `for: 5m`) only fired 4 min after the fix and resolved 9 min after it. An on-call person would get a fresh Firing for a problem that's already gone. It affects the Incident Report and the acceptance demo. Recommendation: shorten that rule's window or drop it in favour of the `/health` alert and the Kibana rule.
+
+## 2026-12-04 · Tag 12 · Alerting traps in Grafana 12.0 and Kibana 9.5
+
+Kibana 9.5's `.webhook` connector takes the URL in `config.url`, the encrypted `secrets` only hold user/password, so the Mattermost webhook URL is readable through Kibana (no login on ours). Grafana's webhook `url` isn't a secure field either. In `.es-query` rule messages `{{context.group}}` is empty, `{{alert.id}}` carries the group value. Grafana resets an alert's `StartsAt` when it resolves, so a resolved message can't show since-when. And our ssh grok tagged a `sudo grep "Failed password"` log line as a failed ssh login, fixed by requiring a source IP. All fixed or documented in `zeiterfassung/`. Affects the ELK Nachweis and the secrets section.
+
 ## 2026-12-04 · Tag 12 · The Kibana webhook connector needs a paid licence
 
 ELK on LM2 runs the basic licence. Kibana's webhook connector, which the Tag 12 slides use to send ELK alerts to Mattermost, needs Gold or the 30-day trial. A trial started on 04.12. ends around 03.01.2027, before the live acceptance on 09.01.2027, and can't be restarted on the same cluster. It affects the ELK Use Case alerts and the acceptance demo. Decided 04.12.: use the trial for Tag 12 as the slides show, and before the acceptance add the same checks as Grafana rules on an Elasticsearch data source (works on basic). Tell the lecturer, the demo setup will hit the same limit.

@@ -1,0 +1,95 @@
+$ docker compose -f mattermost/compose.yaml config   (passwords replaced by <REDACTED>)
+name: saii-mattermost
+services:
+  mattermost:
+    container_name: saii-mattermost
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+    environment:
+      MM_LOGSETTINGS_ENABLEDIAGNOSTICS: "false"
+      MM_SERVICESETTINGS_ENABLEINCOMINGWEBHOOKS: "true"
+      MM_SERVICESETTINGS_ENABLELOCALMODE: "true"
+      MM_SERVICESETTINGS_ENABLEPOSTICONOVERRIDE: "true"
+      MM_SERVICESETTINGS_ENABLEPOSTUSERNAMEOVERRIDE: "true"
+      MM_SERVICESETTINGS_ENABLESECURITYFIXALERT: "false"
+      MM_SERVICESETTINGS_SITEURL: http://192.168.120.60:8065
+      MM_SQLSETTINGS_DATASOURCE: postgres://mmuser:<REDACTED>@postgres:5432/mattermost?sslmode=disable&connect_timeout=10
+      MM_SQLSETTINGS_DRIVERNAME: postgres
+      MM_TEAMSETTINGS_ENABLEOPENSERVER: "false"
+      TZ: Europe/Zurich
+    image: mattermost/mattermost-team-edition:12.1.1
+    mem_limit: "1610612736"
+    networks:
+      mattermost: null
+    ports:
+      - mode: ingress
+        target: 8065
+        published: "8065"
+        protocol: tcp
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - type: volume
+        source: mattermost-config
+        target: /mattermost/config
+        volume: {}
+      - type: volume
+        source: mattermost-data
+        target: /mattermost/data
+        volume: {}
+      - type: volume
+        source: mattermost-logs
+        target: /mattermost/logs
+        volume: {}
+      - type: volume
+        source: mattermost-plugins
+        target: /mattermost/plugins
+        volume: {}
+      - type: volume
+        source: mattermost-client-plugins
+        target: /mattermost/client/plugins
+        volume: {}
+  postgres:
+    container_name: saii-mattermost-db
+    environment:
+      POSTGRES_DB: mattermost
+      POSTGRES_PASSWORD: <REDACTED>
+      POSTGRES_USER: mmuser
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U mmuser -d mattermost
+      timeout: 5s
+      interval: 10s
+      retries: 10
+    image: postgres:17.12-alpine
+    mem_limit: "536870912"
+    networks:
+      mattermost: null
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - type: volume
+        source: postgres-data
+        target: /var/lib/postgresql/data
+        volume: {}
+networks:
+  mattermost:
+    name: saii-mattermost_mattermost
+volumes:
+  mattermost-client-plugins:
+    name: saii-mattermost_mattermost-client-plugins
+  mattermost-config:
+    name: saii-mattermost_mattermost-config
+  mattermost-data:
+    name: saii-mattermost_mattermost-data
+  mattermost-logs:
+    name: saii-mattermost_mattermost-logs
+  mattermost-plugins:
+    name: saii-mattermost_mattermost-plugins
+  postgres-data:
+    name: saii-mattermost_postgres-data

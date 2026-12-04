@@ -1,0 +1,27 @@
+### 11:26:49 Reaktion: Runbook zeiterfassung-unhealthy
+### 11:26:49 1. docker compose ps zeiterfassung
+NAME            STATUS
+zeiterfassung   Up 27 minutes (unhealthy)
+### 11:26:49 2. curl /health
+{"error":"[Errno 13] Permission denied: '/data/.health-bkj027hp'","pod":"6b781dd042b7","status":"unhealthy"}
+ HTTP 503
+### 11:26:49 3. Logs (Fehlerzeilen)
+zeiterfassung  | 172.18.0.1 - - [04/Dec/2026:10:26:48 +0000] "POST /stamp HTTP/1.1" 500 265 "-" "curl/8.18.0"
+zeiterfassung  | [2026-12-04 10:26:48,834] ERROR in app: Exception on /board [GET]
+zeiterfassung  | sqlite3.OperationalError: attempt to write a readonly database
+zeiterfassung  | 172.18.0.1 - - [04/Dec/2026:10:26:48 +0000] "GET /board HTTP/1.1" 500 265 "-" "curl/8.18.0"
+zeiterfassung  | [2026-12-04 10:26:49,381] WARNING in app: health check failed: [Errno 13] Permission denied: '/data/.health-bkj027hp'
+zeiterfassung  | 172.18.0.1 - - [04/Dec/2026:10:26:49 +0000] "GET /health HTTP/1.1" 503 109 "-" "curl/8.18.0"
+### 11:26:49 4. /data Rechte und Platz
+555 appuser
+/dev/sda2        63G   14G   48G  22% /
+### 11:26:49 Massnahme: chmod 755 /data
+### 11:27:09 Kontrolle
+755 appuser
+{"pod":"6b781dd042b7","status":"healthy","version":"1.5"}
+ HTTP 200
+NAME            STATUS
+zeiterfassung   Up 27 minutes (healthy)
+2026-12-04 11:27:07 CET stamp 201
+2026-12-04 11:27:08 CET stamp 201
+2026-12-04 11:27:09 CET stamp 201

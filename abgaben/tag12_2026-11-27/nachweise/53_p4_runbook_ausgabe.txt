@@ -1,0 +1,30 @@
+### 11:40:40 Reaktion: Runbook lm2-high-cpu
+ 11:40:40 up 15:21,  3 users,  load average: 24.83, 10.17, 4.10
+### 11:40:40 top (Top 5 CPU)
+    PID USER     %CPU     ELAPSED COMMAND
+ 155190 vmadmin   100       00:00 ps
+ 154461 vmadmin  49.8       02:28 yes
+ 155006 root      8.7       00:24 kworker/0:4+events
+ 142034 vmadmin   5.6       20:02 java
+ 130162 vmadmin   4.4       47:18 MainThread
+### 11:40:41 docker stats
+NAME                     CPU %     MEM USAGE / LIMIT
+saii-mattermost          0.02%     169.2MiB / 1.5GiB
+saii-mattermost-db       0.01%     60.73MiB / 512MiB
+saii-kibana              1.70%     987.6MiB / 1.5GiB
+saii-grafana             1.15%     105.3MiB / 15.11GiB
+saii-blackbox-exporter   0.00%     7.07MiB / 15.11GiB
+saii-filebeat            0.03%     49.89MiB / 256MiB
+saii-logstash            0.81%     541.8MiB / 1GiB
+saii-elasticsearch       50.98%    1.58GiB / 2GiB
+saii-prometheus          0.00%     43.3MiB / 15.11GiB
+zeiterfassung            0.02%     48.66MiB / 15.11GiB
+saii-node-exporter       0.00%     10.3MiB / 15.11GiB
+### 11:40:45 apt/dpkg?
+(keine)
+### 11:40:45 /health und p95
+health HTTP 200 in 0.010551s
+### 11:40:45 Massnahme: Verursacher yes (Testlast) beenden
+### 11:41:15 Kontrolle
+ 11:41:15 up 15:22,  2 users,  load average: 14.41, 9.21, 4.00
+kein yes-Prozess mehr

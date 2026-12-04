@@ -1,0 +1,195 @@
+# Mattermost Kanal saii/alerts, alle Posts vom 04.12.2026 (Zeit Europe/Zurich, Links durch <URL> ersetzt)
+
+=== 04.12.2026 10:51:45 []
+saii-admin joined the channel.
+
+=== 04.12.2026 10:53:14 [Webhook-Test]
+:white_check_mark: Webhook-Test SAII Tag 12 von LM2 (04.12.2026 10:53:14). Kein Alarm.
+
+=== 04.12.2026 10:56:28 [Kibana]
+:white_check_mark: Connector-Test saii-mattermost aus Kibana (04.12.2026 10:56:28). Kein Alarm.
+
+=== 04.12.2026 10:59:25 [Grafana]
+:red_circle: **FIRING** · **ZeiterfassungDown** · Priorität critical
+**Was:** Zeiterfassung ist nicht erreichbar
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Seit:** 04.12.2026 10:58:50
+**Messwert:** 0 (Schwelle up = 0)
+**Nächster Schritt:** Prometheus erreicht /metrics der Zeiterfassung seit mindestens einer Minute nicht. Personen können nicht stempeln. Container prüfen und neu starten.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 10:59:28 [Grafana]
+:red_circle: **FIRING** · **ZeiterfassungUnhealthy** · Priorität critical
+**Was:** Zeiterfassung ist unhealthy (/health schlägt fehl)
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Seit:** 04.12.2026 10:58:50
+**Messwert:** 0 (Schwelle probe_success = 0)
+**Nächster Schritt:** Der Health-Check /health antwortet seit mindestens einer Minute nicht mit 200, Stempeln schlägt wahrscheinlich fehl. Runbook abarbeiten: /health und /data im Container prüfen.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:04:25 [Grafana]
+:large_green_circle: **RESOLVED** · **ZeiterfassungDown** · Priorität critical
+**Was:** Zeiterfassung ist nicht erreichbar
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Seit:** 04.12.2026 10:59:50 · **behoben:** 04.12.2026 10:59:50
+**Messwert:** 1 (Schwelle up = 0)
+**Nächster Schritt:** Prometheus erreicht /metrics der Zeiterfassung seit mindestens einer Minute nicht. Personen können nicht stempeln. Container prüfen und neu starten.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:04:28 [Grafana]
+:large_green_circle: **RESOLVED** · **ZeiterfassungUnhealthy** · Priorität critical
+**Was:** Zeiterfassung ist unhealthy (/health schlägt fehl)
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Seit:** 04.12.2026 10:59:50 · **behoben:** 04.12.2026 10:59:50
+**Messwert:** 1 (Schwelle probe_success = 0)
+**Nächster Schritt:** Der Health-Check /health antwortet seit mindestens einer Minute nicht mit 200, Stempeln schlägt wahrscheinlich fehl. Runbook abarbeiten: /health und /data im Container prüfen.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:12:24 [Kibana]
+:red_circle: **FIRING** · **LM2 SSH-Fehlversuche** · Priorität warning
+**Was:** mindestens 3 fehlgeschlagene SSH-Logins derselben Quell-IP auf LM2 in 5 Minuten
+**Wo:** LM2, Umgebung dmz
+**Gruppe (source.ip):**  · **Anzahl:** 4 in 5 Minuten (Schwelle ≥ 3)
+**Zeit:** 04.12.2026 11:12:21
+**Treffer:**
+- 04.12.2026 11:11:39 · Host li264-vmLM2 · Person saii-angreifer · Quell-IP 192.168.110.70
+- 04.12.2026 11:11:35 · Host li264-vmLM2 · Person saii-angreifer · Quell-IP 192.168.110.70
+- 04.12.2026 11:11:28 · Host li264-vmLM2 · Person saii-angreifer · Quell-IP 192.168.110.70
+- 04.12.2026 11:11:23 · Host li264-vmLM2 · Person saii-angreifer · Quell-IP 192.168.110.70
+
+**Nächster Schritt:** Runbook abarbeiten. [Runbook](<URL>) · [Kibana](<URL>)
+
+=== 04.12.2026 11:17:24 [Kibana]
+:large_green_circle: **RESOLVED** · **LM2 SSH-Fehlversuche**
+**Gruppe (source.ip):** 192.168.110.70 · keine Häufung mehr in den letzten 5 Minuten
+**Zeit:** 04.12.2026 11:17:22
+[Runbook](<URL>)
+
+=== 04.12.2026 11:25:50 [Kibana]
+:red_circle: **FIRING** · **Zeiterfassung Serverfehler (ELK)** · Priorität warning
+**Was:** mindestens 5 Antworten mit Status 5xx auf demselben Pfad in 5 Minuten, Personen können evtl. nicht stempeln
+**Wo:** LM2, Umgebung dmz
+**Gruppe (url.path):** /board · **Anzahl:** 40 in 5 Minuten (Schwelle ≥ 5)
+**Zeit:** 04.12.2026 11:25:47
+**Treffer:**
+- 04.12.2026 11:25:38 · GET /board → 500
+- 04.12.2026 11:25:37 · GET /board → 500
+- 04.12.2026 11:25:36 · GET /board → 500
+- 04.12.2026 11:25:35 · GET /board → 500
+- 04.12.2026 11:25:34 · GET /board → 500
+- 04.12.2026 11:25:33 · GET /board → 500
+- 04.12.2026 11:25:32 · GET /board → 500
+- 04.12.2026 11:25:31 · GET /board → 500
+- 04.12.2026 11:25:30 · GET /board → 500
+- 04.12.2026 11:25:29 · GET /board → 500
+
+**Nächster Schritt:** Runbook abarbeiten. [Runbook](<URL>) · [Kibana](<URL>)
+
+=== 04.12.2026 11:25:50 [Kibana]
+:red_circle: **FIRING** · **Zeiterfassung Serverfehler (ELK)** · Priorität warning
+**Was:** mindestens 5 Antworten mit Status 5xx auf demselben Pfad in 5 Minuten, Personen können evtl. nicht stempeln
+**Wo:** LM2, Umgebung dmz
+**Gruppe (url.path):** /stamp · **Anzahl:** 40 in 5 Minuten (Schwelle ≥ 5)
+**Zeit:** 04.12.2026 11:25:47
+**Treffer:**
+- 04.12.2026 11:25:38 · POST /stamp → 500
+- 04.12.2026 11:25:37 · POST /stamp → 500
+- 04.12.2026 11:25:36 · POST /stamp → 500
+- 04.12.2026 11:25:35 · POST /stamp → 500
+- 04.12.2026 11:25:34 · POST /stamp → 500
+- 04.12.2026 11:25:33 · POST /stamp → 500
+- 04.12.2026 11:25:32 · POST /stamp → 500
+- 04.12.2026 11:25:31 · POST /stamp → 500
+- 04.12.2026 11:25:30 · POST /stamp → 500
+- 04.12.2026 11:25:29 · POST /stamp → 500
+
+**Nächster Schritt:** Runbook abarbeiten. [Runbook](<URL>) · [Kibana](<URL>)
+
+=== 04.12.2026 11:25:50 [Kibana]
+:red_circle: **FIRING** · **Zeiterfassung Serverfehler (ELK)** · Priorität warning
+**Was:** mindestens 5 Antworten mit Status 5xx auf demselben Pfad in 5 Minuten, Personen können evtl. nicht stempeln
+**Wo:** LM2, Umgebung dmz
+**Gruppe (url.path):** /health · **Anzahl:** 6 in 5 Minuten (Schwelle ≥ 5)
+**Zeit:** 04.12.2026 11:25:47
+**Treffer:**
+- 04.12.2026 11:25:29 · GET /health → 503
+- 04.12.2026 11:25:28 · GET /health → 503
+- 04.12.2026 11:25:14 · GET /health → 503
+- 04.12.2026 11:25:13 · GET /health → 503
+- 04.12.2026 11:24:59 · GET /health → 503
+- 04.12.2026 11:24:58 · GET /health → 503
+
+**Nächster Schritt:** Runbook abarbeiten. [Runbook](<URL>) · [Kibana](<URL>)
+
+=== 04.12.2026 11:26:38 [Grafana]
+:red_circle: **FIRING** · **ZeiterfassungUnhealthy** · Priorität critical
+**Was:** Zeiterfassung ist unhealthy (/health schlägt fehl)
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Seit:** 04.12.2026 11:26:00
+**Messwert:** 0 (Schwelle probe_success = 0)
+**Nächster Schritt:** Der Health-Check /health antwortet seit mindestens einer Minute nicht mit 200, Stempeln schlägt wahrscheinlich fehl. Runbook abarbeiten: /health und /data im Container prüfen.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:31:06 [Grafana]
+:red_circle: **FIRING** · **ZeiterfassungHighErrorRate** · Priorität warning
+**Was:** Zeiterfassung liefert viele Serverfehler
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Seit:** 04.12.2026 11:30:30
+**Messwert:** 14.12 (Schwelle 5 %)
+**Nächster Schritt:** Mehr als 5 Prozent der Anfragen enden seit mindestens fünf Minuten mit 5xx. Logs und /health prüfen.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:31:38 [Grafana]
+:large_green_circle: **RESOLVED** · **ZeiterfassungUnhealthy** · Priorität critical
+**Was:** Zeiterfassung ist unhealthy (/health schlägt fehl)
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Behoben:** 04.12.2026 11:27:00
+**Messwert:** 1 (Schwelle probe_success = 0)
+**Nächster Schritt:** prüfen, ob der Dienst stabil läuft, Ursache und Massnahme dokumentieren.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:31:50 [Kibana]
+:large_green_circle: **RESOLVED** · **Zeiterfassung Serverfehler (ELK)**
+**Gruppe (url.path):** /board · keine Häufung mehr in den letzten 5 Minuten
+**Zeit:** 04.12.2026 11:31:47
+[Runbook](<URL>)
+
+=== 04.12.2026 11:31:50 [Kibana]
+:large_green_circle: **RESOLVED** · **Zeiterfassung Serverfehler (ELK)**
+**Gruppe (url.path):** /health · keine Häufung mehr in den letzten 5 Minuten
+**Zeit:** 04.12.2026 11:31:47
+[Runbook](<URL>)
+
+=== 04.12.2026 11:31:50 [Kibana]
+:large_green_circle: **RESOLVED** · **Zeiterfassung Serverfehler (ELK)**
+**Gruppe (url.path):** /stamp · keine Häufung mehr in den letzten 5 Minuten
+**Zeit:** 04.12.2026 11:31:47
+[Runbook](<URL>)
+
+=== 04.12.2026 11:36:06 [Grafana]
+:large_green_circle: **RESOLVED** · **ZeiterfassungHighErrorRate** · Priorität warning
+**Was:** Zeiterfassung liefert viele Serverfehler
+**Wo:** zeiterfassung auf LM2, Umgebung dmz
+**Behoben:** 04.12.2026 11:31:30
+**Messwert:** 0 (Schwelle 5 %)
+**Nächster Schritt:** prüfen, ob der Dienst stabil läuft, Ursache und Massnahme dokumentieren.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:40:23 [Grafana]
+:red_circle: **FIRING** · **LM2HighCpuUsage** · Priorität warning
+**Was:** CPU-Auslastung auf LM2 ist hoch
+**Wo:** lm2 auf LM2, Umgebung dmz
+**Seit:** 04.12.2026 11:39:50
+**Messwert:** 100 (Schwelle 85 %)
+**Nächster Schritt:** Die CPU-Auslastung der LM2 liegt seit mindestens einer Minute über 85 Prozent. Verursacher mit top und docker stats finden.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
+=== 04.12.2026 11:45:23 [Grafana]
+:large_green_circle: **RESOLVED** · **LM2HighCpuUsage** · Priorität warning
+**Was:** CPU-Auslastung auf LM2 ist hoch
+**Wo:** lm2 auf LM2, Umgebung dmz
+**Behoben:** 04.12.2026 11:41:10
+**Messwert:** 12.09 (Schwelle 85 %)
+**Nächster Schritt:** prüfen, ob der Dienst stabil läuft, Ursache und Massnahme dokumentieren.
+[Runbook](<URL>) · [Dashboard](<URL>)
+
