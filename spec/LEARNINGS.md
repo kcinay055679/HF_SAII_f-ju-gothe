@@ -2,6 +2,18 @@
 
 Things we noticed along the way. Newest first. Each entry names the Tag it came up on and what it affects.
 
+## 2026-12-04 · Tag 12 · The Kibana webhook connector needs a paid licence
+
+ELK on LM2 runs the basic licence. Kibana's webhook connector, which the Tag 12 slides use to send ELK alerts to Mattermost, needs Gold or the 30-day trial. A trial started on 04.12. ends around 03.01.2027, before the live acceptance on 09.01.2027, and can't be restarted on the same cluster. It affects the ELK Use Case alerts and the acceptance demo. Decided 04.12.: use the trial for Tag 12 as the slides show, and before the acceptance add the same checks as Grafana rules on an Elasticsearch data source (works on basic). Tell the lecturer, the demo setup will hit the same limit.
+
+## 2026-12-04 · Tag 12 · Three of our five Use Cases can't alert
+
+Tag 12 wants all five Tag 11 Use Cases to alert in Mattermost. UC1 (Arbeitsbeginn stempeln) and UC2 (Arbeitszeiten prüfen) are app functions, and UC3 (5× failed app login) needs a login, which app v1.5 doesn't have (ADR-0004). Decided 04.12.: Use Cases v2 with five alerting Use Cases: SSH failed logins on LM2 (ELK), app unhealthy (`/health`), app down, 5xx errors, LM2 CPU high. UC1–UC3 come back once the login exists.
+
+## 2026-12-04 · Tag 12 · 27.11. followed the A&C plan again
+
+The SAII module plan has "Rückblick Härtung, Härtung implementieren (remote)" for 27.11.2026, the Tag 12 slides cover Mattermost, Grafana and ELK alerting and an Incident Report, which is the A&C topic "Incident Response & Mattermost". Still no Härtung Abgabe. Recommendation: keep planning by the A&C plan, so 04.12. is likely "Policy-as-Code & Resilience".
+
 ## 2026-11-27 · Tag 11 · Our alerts miss a half-broken app and fire late
 
 Controlled error: `/data` read-only in the app container for 7 minutes, every Stamp got a 500. The app logs showed the cause after 1 s and Docker marked the container unhealthy after 34 s, but `ZeiterfassungHighErrorRate` only fired after 5 min 25 s (5-minute rate plus `for: 5m`) and resolved about 5 minutes after the fix. `ZeiterfassungDown` never fired, because `/metrics` kept answering and `up` stayed 1. Docker Compose only marks the container unhealthy, nothing restarts or reroutes. Affects the Mattermost alerting (Tag 12) and the failure challenge at the acceptance. Recommendation: add an alert on the health check (e.g. a blackbox probe of `/health`, or a short-window 5xx rule), and rely on liveness/readiness probes once on Kubernetes.

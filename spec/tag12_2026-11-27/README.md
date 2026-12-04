@@ -1,0 +1,96 @@
+# Tag 12 · 27.11.2026 · Mattermost, Grafana- und ELK-Alarmierung, Incident Report
+
+Source: `docs/General/TAG12 - 27.11.2026/SAII_Tag12_final.pdf` (29 slides; the same file arrived again on 04.12. as `~/Downloads/OneDrive_2026-12-04.zip`, checksum identical).
+
+## Ziel
+
+Close the alerting path: Prometheus detects, Grafana evaluates the rule, a Contact Point sends a webhook, Mattermost shows the alarm in the channel `alerts`. Run Mattermost with persistent data on LM2, create a protected Incoming Webhook, send Grafana Firing and Resolved to Mattermost, connect ELK alerting via a Kibana rule and webhook connector, and work an incident along a runbook into an Incident Report. Theory blocks: Mattermost's role (team channel for operations alarms, webhook target, chronology for the Incident Report; not a monitoring system, no place for secrets), alert routing (Pending → Firing, labels, Notification Policy, Contact Point), a good alarm message, Incident Report structure.
+
+## Aufträge
+
+1. **Your turn: Mattermost installieren und Grafana anbinden** (45 min): "PROJEKTAUFTRAG -> Abgabe in neuem Ordner Tag12".
+   - install Mattermost on LM2 (Docker, PostgreSQL, volume, port 8065, compose files from the official `mattermost/docker` repo, `.env` copied from `env.example`)
+   - create Admin, team `SAII` and channel `alerts`, restart the containers and check that they survive
+   - create an Incoming Webhook and document it protected (URL is a secret: never in a screenshot, repo or runbook)
+   - set up a Grafana Contact Point and Notification Policy
+   - prove Service down → Firing → Recovery → Resolved
+2. **Your turn: ELK an Mattermost anbinden** (30 min): "PROJEKTAUFTRAG -> Abgabe in neuem Ordner Tag12".
+   - research the docs on Kibana rules and the webhook connector
+   - alert rule for at least three failed SSH logins in five minutes
+   - Mattermost message with host, user, source IP, time and runbook link
+   - trigger the failed attempts in a controlled way
+   - document alarm and recovery or completion
+3. **Your turn: auf das nächste Mal, eure 5 Use Cases in Mattermost alarmieren**: "PROJEKTAUFTRAG -> Abgabe in neuem Ordner Tag12".
+   - map last time's five Use Cases so that all five alert
+   - Incident Report with timeline and evidence
+   - improved runbook and securely documented webhooks
+
+Reference from the slides:
+
+```text
+Prometheus → Grafana rule (threshold, range, pending) → Contact Point (webhook URL) → Mattermost channel "alerts"
+"Die Policy entscheidet, welcher Weg verwendet wird. Der Contact Point enthält, wie und wohin zugestellt wird."
+
+Notification Policy (Kurswert)
+  label matcher     environment = dmz      optional: team = saii
+  contact point     Mattermost alerts
+  group by          alertname, service, instance
+  group wait 30 s · group interval 5 min · repeat interval 4 h · send resolved: yes
+  default policy stays as safety net with a controlled default receiver
+
+Mattermost install check: docker compose config · docker compose ps · login · channel visible · restart keeps data
+Webhook check: HTTP 200, message in the right channel, timestamp right
+
+Good alarm message: status + alertname (what), system + environment (where), start + duration (since when),
+value + threshold (how bad), priority, next step, dashboard + runbook link. No tokens, passwords, personal data.
+
+Incident Report: Symptom · Zeitlinie (Detection, Firing, Reaktion, Recovery, Resolved) ·
+Belege (Dashboard, Logsuche, Containerstatus, Mattermost) · Root Cause · Runbook (Prüfschritte,
+sichere Massnahme, Erfolgskriterium) · Verbesserung
+```
+
+The demo (slide 20) uses the Grafana integration type **Slack** with the Mattermost webhook URL, the text says "Integration Webhook". The demo alert "LM2 CPU hoch SAII" carries the labels `environment=dmz`, `service=lm2`, `severity=warning`, summary "Die CPU-Auslastung der LM2 liegt seit mindestens einer Minute über 85 Prozent". The demo for Grafana is: stop the Zeiterfassung container, Firing in Mattermost, run the runbook, start the container, Resolved.
+
+The lecturer's network plan (slide 8) puts Mattermost on LM2 next to Prometheus, Grafana, Logstash, Elasticsearch and Kibana, and KL2 receives the Mattermost alarms.
+
+## Abgaben
+
+All go into a new folder "Tag12" in the team's Teams project folder.
+
+| Abgabe | Format | File name | Who | Channel | Deadline |
+| --- | --- | --- | --- | --- | --- |
+| Mattermost + Grafana: screenshots, Compose config without secrets, short function test | not specified; PDF assumed | `f_you_goethe_26a_SAII_Nachweis_Mattermost_Grafana.pdf` (assumed) | group | Teams, folder Tag12 | not stated, assumed end of lesson |
+| ELK → Mattermost: rule, connector proof without secret, Mattermost alarm, search proof | not specified; PDF assumed | `f_you_goethe_26a_SAII_Nachweis_ELK_Mattermost.pdf` (assumed) | group | Teams, folder Tag12 | not stated, assumed end of lesson |
+| VideoProof that the 5 Use Cases alert | video, max 1 min | not stated | **each person** | Teams, folder Tag12 | "auf das nächste Mal", assumed 04.12.2026 |
+| Incident Report with timeline and evidence | not specified; PDF assumed | `f_you_goethe_26a_SAII_Incident_Report.pdf` (assumed) | group | Teams, folder Tag12 | "auf das nächste Mal", assumed 04.12.2026 |
+| Use Cases v2 (the five, now alerting) | not stated as an Abgabe; PDF assumed | `f_you_goethe_26a_SAII_UseCases_v2.pdf` (assumed) | group | Teams, folder Tag12 | with the Incident Report (assumed) |
+
+## Status
+
+- [ ] Mattermost on LM2 (Compose, PostgreSQL, volumes, port 8065), Admin, team `SAII`, channel `alerts`, restart survives
+- [ ] Incoming Webhook created, URL kept as a secret, test message with HTTP 200
+- [ ] Grafana Contact Point + Notification Policy (`environment=dmz`, `team=saii`), default policy kept
+- [ ] Service down → Firing → Recovery → Resolved in Mattermost
+- [ ] Kibana rule ≥ 3 failed SSH logins in 5 min with webhook connector, message with host, user, source IP, time, runbook link
+- [ ] Failed SSH logins triggered, alarm and recovery documented
+- [ ] All five Use Cases alert in Mattermost
+- [ ] Incident Report with timeline and evidence, improved runbook, webhooks documented without secrets
+- [ ] Nachweis Mattermost + Grafana handed in via Teams
+- [ ] Nachweis ELK → Mattermost handed in via Teams
+- [ ] Incident Report handed in via Teams
+- [ ] VideoProof (max 1 min per person) recorded and handed in via Teams
+
+## Ergebnisse
+
+Nothing in `abgaben/tag12_2026-11-27/` yet.
+
+## Working files
+
+Drafts go to [`work/`](work/). Spec for this Tag: [`spec.md`](spec.md).
+
+## Erkenntnisse
+
+- 27.11. followed the A&C plan again ("Incident Response & Mattermost"), not the SAII plan ("Rückblick Härtung, Härtung implementieren"): see [LEARNINGS](../LEARNINGS.md).
+- The Kibana webhook connector needs a Gold licence or a trial; our ELK runs the basic licence. A trial started now ends before the acceptance on 09.01.2027: see [LEARNINGS](../LEARNINGS.md).
+- Use Cases 1–3 from Tag 11 need a login the app doesn't have, and UC1/UC2 are app functions, not alarms. Decided 04.12.: replace them by alerting Use Cases (see [`spec.md`](spec.md)).
+- The slide text says Grafana integration "Webhook", the demo screenshot uses "Slack" with the Mattermost URL. Both work, Mattermost accepts Slack-compatible payloads.
