@@ -45,7 +45,7 @@ Understand GitOps with Argo CD, CI vs CD, and monitoring with Prometheus, Grafan
 - `f_you_goethe_26a_SAII_Recherche_Monitoring.pdf`: Recherche A4
 - `f_you_goethe_26a_SAII_Netzwerkplan_v3.drawio` + `.pdf`: Netzwerkplan v3
 - `f_you_goethe_26a_SAII_Datenflussplan.drawio` + `.pdf`: Datenflussplan (also covers Tag 08)
-- still missing: the video (MP4); nothing has been handed in via Teams yet
+- still missing: the video (MP4). Everything above is in Teams (checked 04.12. against the Teams download, files identical)
 
 ## Working files
 

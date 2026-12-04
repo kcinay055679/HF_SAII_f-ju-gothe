@@ -28,12 +28,8 @@ From the team's Grober Ablaufplan (Tag 8). Status: ✅ done · 🟡 partial · �
 
 | Tag | Abgabe | Details |
 | --- | --- | --- |
-| 08 | Datenflussplan: ready in abgaben/tag09, to hand in via Teams | [tag08](tag08_2026-10-30/README.md) |
-| 09 | Recherche: A4 ready in abgaben; video still to record | [tag09](tag09_2026-11-06/README.md) |
-| 09 | Datenflussplan + Netzwerkplan v3: ready in abgaben, to hand in via Teams | [tag09](tag09_2026-11-06/README.md) |
-| 10 | Nachweis, Monitoring-Definition, Runbooks, Containerarchitektur, Netzwerkplan v4: ready in abgaben, to hand in via the Tag 10 Teams folder | [tag10](tag10_2026-11-13/README.md) |
-| 11 | ELK evidence and Root-Cause-Zeitleiste (with saved search): ready in abgaben, to hand in via Teams. Five Use Cases ready in abgaben as input for Tag 12 | [tag11](tag11_2026-11-20/README.md) |
-| 12 | Nachweis Mattermost + Grafana, Nachweis ELK → Mattermost, Incident Report, Use Cases v2: ready in abgaben, to hand in via Teams (new folder "Tag12"). VideoProof (max 1 min per person) still to record, script in tag12 work | [tag12](tag12_2026-11-27/README.md) |
+| 09 | Recherche video ≤ 2.5 min: script in tag09 work, still to record (everything else of Tag 08–12 is in Teams, checked 04.12.) | [tag09](tag09_2026-11-06/README.md) |
+| 12 | VideoProof (max 1 min per person): script in tag12 work, still to record | [tag12](tag12_2026-11-27/README.md) |
 | – | Projektabgabe 09.01.2027: binding checklist (source, architecture, Inbetriebnahme, observability incl. ELK + Mattermost, security/recovery with RTO/RPO, incident report, handover, video ≤ 5 min) in `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf` | [tag11](tag11_2026-11-20/README.md) |
 
 ## Open decisions

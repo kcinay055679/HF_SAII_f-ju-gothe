@@ -77,10 +77,10 @@ All go into a new folder "Tag12" in the team's Teams project folder.
 - [x] Incident Report with timeline and evidence, improved runbook (`zeiterfassung-errors.md`, app `172b231`), webhooks documented without secrets
 - [x] Use Cases v2 (five alerting Use Cases with their proof runs)
 - [x] Video script for the VideoProof: [`work/video-drehbuch.md`](work/video-drehbuch.md)
-- [ ] Use Cases v2 handed in via Teams
-- [ ] Nachweis Mattermost + Grafana handed in via Teams
-- [ ] Nachweis ELK → Mattermost handed in via Teams
-- [ ] Incident Report handed in via Teams
+- [x] Use Cases v2 handed in via Teams (checked 04.12. against the Teams download, files identical)
+- [x] Nachweis Mattermost + Grafana handed in via Teams (checked 04.12. against the Teams download, files identical)
+- [x] Nachweis ELK → Mattermost handed in via Teams (checked 04.12. against the Teams download, files identical)
+- [x] Incident Report handed in via Teams (checked 04.12. against the Teams download, files identical)
 - [ ] VideoProof (max 1 min per person) recorded and handed in via Teams
 
 ## Ergebnisse

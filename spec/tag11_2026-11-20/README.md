@@ -64,8 +64,8 @@ Done on 27.11. (after the course day), by Claude over SSH and Tailscale.
 - [x] Saved search "LM2 SSH Failed Logins"
 - [x] Controlled error triggered and explained on a root-cause timeline, with its own saved search: `/data` read-only in the app container 09:55:23–10:02:23, saved search "Zeiterfassung Fehler (5xx, ERROR, WARNING)" (id `zeiterfassung-fehler`), Logstash now parses the app's access and error lines (`30-zeiterfassung-http.conf`)
 - [x] Five Use Cases (actor, goal, result), incl. monitoring Use Cases for Mattermost: 2 tool, 3 monitoring with the slide's extra rows
-- [ ] Saved search + root-cause timeline handed in via Teams
-- [ ] ELK evidence handed in via Teams
+- [x] Saved search + root-cause timeline handed in via Teams (checked 04.12. against the Teams download, files identical)
+- [x] ELK evidence handed in via Teams (checked 04.12. against the Teams download, files identical)
 
 ## Ergebnisse
 

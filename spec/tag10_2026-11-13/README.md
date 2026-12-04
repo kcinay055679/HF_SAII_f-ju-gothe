@@ -51,7 +51,7 @@ SLO example from the slides (Zeiterfassung): availability SLI = successful healt
 - [x] Runbooks for all 7 alerts: `Runbooks.pdf`, generated from `zeiterfassung/monitoring/runbooks/` by `work/runbooks-to-typst.py`
 - [x] Container architecture (Ist: Compose on LM2, Ziel: Kubernetes namespaces): `.drawio` + PDF, source [`spec/diagrams/container-architektur.drawio`](../diagrams/container-architektur.drawio)
 - [x] Network plan v4 (monitoring running, ports 8080/9090/9100/3000 verified lan0 → dmz0): `.drawio` + PDF
-- [ ] Tag 10 folder in Teams created and filled
+- [x] Tag 10 folder in Teams created and filled (checked 04.12. against the Teams download, files identical)
 
 ## Ergebnisse
 
