@@ -113,6 +113,7 @@ The lecturer allowed remote access. Smartlearn can't be reached from the interne
 - **KL1:** Tailscale installed (`curl -fsSL https://tailscale.com/install.sh | sh`), `net.ipv4.ip_forward=1` in `/etc/sysctl.d/99-ts.conf`, and `sudo tailscale up --ssh --qr --advertise-routes=192.168.110.0/24,192.168.120.0/24`. Login was done by scanning the QR code with a phone.
 - **Admin console:** both routes approved on `li261-vmKL1`.
 - **Laptop:** `sudo tailscale up --accept-routes`. Then `ssh vmadmin@192.168.110.60` (LM1), `ssh vmadmin@192.168.120.60` (LM2), `ssh vmadmin@192.168.120.70` (KL2), `ssh vmadmin@li261-vmkl1` (KL1, Tailscale SSH).
+- **Tailscale SSH policy:** the tailnet policy's default `"ssh"` rule used `"action": "check"`, which asks for a browser re-login with a short-lived link and blocked scripted access to KL1. Set to `"accept"` on 04.12.2026 (admin console → Access controls, JSON line `"action"`). KL1's own sshd stays disabled, so Tailscale SSH is the only way in.
 - **Source address:** traffic from the laptop arrives at the VMs from KL1's address (Tailscale SNAT), so LF1 sees ordinary lan0 → dmz0 traffic.
 
 Risk: the tunnel makes the laptop, and anyone else on the tailnet, a member of `lan0`, bypassing LF1's "nothing from outside" protection. Mitigations:
