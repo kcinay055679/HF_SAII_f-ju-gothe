@@ -74,7 +74,10 @@ All go into a new folder "Tag12" in the team's Teams project folder.
 - [x] Kibana rule ≥ 3 failed SSH logins in 5 min with webhook connector, message with host, user, source IP, time, runbook link
 - [x] Failed SSH logins triggered, alarm and recovery documented
 - [x] All five Use Cases alert in Mattermost
-- [ ] Incident Report with timeline and evidence, improved runbook, webhooks documented without secrets
+- [x] Incident Report with timeline and evidence, improved runbook (`zeiterfassung-errors.md`, app `172b231`), webhooks documented without secrets
+- [x] Use Cases v2 (five alerting Use Cases with their proof runs)
+- [x] Video script for the VideoProof: [`work/video-drehbuch.md`](work/video-drehbuch.md)
+- [ ] Use Cases v2 handed in via Teams
 - [ ] Nachweis Mattermost + Grafana handed in via Teams
 - [ ] Nachweis ELK → Mattermost handed in via Teams
 - [ ] Incident Report handed in via Teams
@@ -82,7 +85,13 @@ All go into a new folder "Tag12" in the team's Teams project folder.
 
 ## Ergebnisse
 
-Evidence (screenshots and redacted text) in `abgaben/tag12_2026-11-27/nachweise/`, listed in [`work/handoff.md`](work/handoff.md). The PDFs are not written yet.
+[`abgaben/tag12_2026-11-27/`](../../abgaben/tag12_2026-11-27/)
+
+- `f_you_goethe_26a_SAII_Nachweis_Mattermost_Grafana.pdf`: Auftrag 1, install, webhook, contact point, policy, P1 down → Firing → Resolved
+- `f_you_goethe_26a_SAII_Nachweis_ELK_Mattermost.pdf`: Auftrag 2, research incl. licence, SSH rule, connector without secret, P2 alarm and recovery, search proof
+- `f_you_goethe_26a_SAII_UseCases_v2.pdf`: the five alerting Use Cases with proof runs
+- `f_you_goethe_26a_SAII_Incident_Report.pdf`: P3 (`/data` read-only) in the slides' structure, webhook handling
+- `nachweise/`: screenshots and redacted text evidence, listed in [`work/handoff.md`](work/handoff.md)
 
 ## Working files
 

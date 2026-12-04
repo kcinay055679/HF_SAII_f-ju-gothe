@@ -21,7 +21,7 @@ From the team's Grober Ablaufplan (Tag 8). Status: ✅ done · 🟡 partial · �
 | 09 | Deployment durchführen (Argo CD) | ⬜ | |
 | 10 | Kundenseitige Tests | ⬜ | |
 | 11 | Monitoring einrichten | 🟡 | Docker Compose on LM2 from the app repo: app v1.5 with `/metrics`, Prometheus, Node Exporter, Grafana, 7 alert rules with runbooks ([tag10](tag10_2026-11-13/README.md)). ELK 9.5.7 as compose project `saii-elk` with system, Docker and app indices ([tag11](tag11_2026-11-20/README.md)). No Alertmanager, app logs not structured, not yet on Kubernetes |
-| 12 | Alerting & Mattermost | ⬜ | Tag 12 Aufträge: Mattermost on LM2, Grafana and Kibana → Mattermost, all five Use Cases alerting ([tag12](tag12_2026-11-27/README.md)) |
+| 12 | Alerting & Mattermost | 🟡 | Mattermost 12.1.1 on LM2, Grafana (8 rules) and Kibana (2 rules) → channel `alerts`, all five Use Cases proven ([tag12](tag12_2026-11-27/README.md)). Open: Kibana trial ends 03.01.2027 (Grafana fallback for ELK rules), `ZeiterfassungHighErrorRate` too slow, no Alertmanager/Kubernetes |
 | 13 | Gesamttest & Übergabe | ⬜ | |
 
 ## Open Abgaben
@@ -33,7 +33,7 @@ From the team's Grober Ablaufplan (Tag 8). Status: ✅ done · 🟡 partial · �
 | 09 | Datenflussplan + Netzwerkplan v3: ready in abgaben, to hand in via Teams | [tag09](tag09_2026-11-06/README.md) |
 | 10 | Nachweis, Monitoring-Definition, Runbooks, Containerarchitektur, Netzwerkplan v4: ready in abgaben, to hand in via the Tag 10 Teams folder | [tag10](tag10_2026-11-13/README.md) |
 | 11 | ELK evidence and Root-Cause-Zeitleiste (with saved search): ready in abgaben, to hand in via Teams. Five Use Cases ready in abgaben as input for Tag 12 | [tag11](tag11_2026-11-20/README.md) |
-| 12 | Nachweis Mattermost + Grafana, Nachweis ELK → Mattermost, Incident Report, Use Cases v2, VideoProof (max 1 min per person): all into a new Teams folder "Tag12"; video and Incident Report "auf das nächste Mal" | [tag12](tag12_2026-11-27/README.md) |
+| 12 | Nachweis Mattermost + Grafana, Nachweis ELK → Mattermost, Incident Report, Use Cases v2: ready in abgaben, to hand in via Teams (new folder "Tag12"). VideoProof (max 1 min per person) still to record, script in tag12 work | [tag12](tag12_2026-11-27/README.md) |
 | – | Projektabgabe 09.01.2027: binding checklist (source, architecture, Inbetriebnahme, observability incl. ELK + Mattermost, security/recovery with RTO/RPO, incident report, handover, video ≤ 5 min) in `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf` | [tag11](tag11_2026-11-20/README.md) |
 
 ## Open decisions
