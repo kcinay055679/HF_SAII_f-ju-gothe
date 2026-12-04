@@ -52,8 +52,9 @@ Slide 19 "Abgabe Tag 13": Restore-Protokoll mit gemessener Dauer · Vorher-Nachh
 
 ## Status
 
-- [x] Gruppenarbeit filled: [`work/f_you_goethe_26a_SAII_Tag13_Gruppenarbeit_Backup.odt`](work/) (Yanick's parts done, the `.docx` is the older draft). Open: teammates' Frage 2/3, "zurück im Zimmer um". Aufgabe 6 "Speicherziel" still says LM2 pushes, now LM1 pulls
-- [ ] Gruppenarbeit summary PDF `f_you_goethe_26a_SAII_Tag13.pdf` (one A4) in Teams folder "Tag 13"
+- [x] Gruppenarbeit filled: [`work/f_you_goethe_26a_SAII_Tag13_Gruppenarbeit_Backup.odt`](work/) (Yanick's parts done, the `.docx` is the older draft). Yogani's answers from the Teams copy, Aufgabe 6 "Speicherziel" corrected to LM1 pulling. Open: "zurück im Zimmer um"
+- [x] Gruppenarbeit summary PDF (one A4) from [`work/tag13-a4.typ`](work/tag13-a4.typ)
+- [ ] Summary PDF handed in via Teams folder "Tag 13"
 - [x] Backup, pull and restore scripts in `zeiterfassung/backup/` (app `b883fae`), tested locally on a throwaway instance with a stub `age`: backup, volume deleted, restore in 4 s, Stamp after the backup lost as expected
 - [ ] Backup set up on the VMs: age key, `age` on LM1/LM2, cron on both, LM1 read-only key on LM2 (steps in `zeiterfassung/backup/README.md`)
 - [ ] Restore-Test on LM2: two test Stamps before, controlled loss, restore, duration measured
@@ -66,7 +67,9 @@ Slide 19 "Abgabe Tag 13": Restore-Protokoll mit gemessener Dauer · Vorher-Nachh
 
 ## Ergebnisse
 
-Nothing in `abgaben/tag13_2026-12-04/` yet.
+[`abgaben/tag13_2026-12-04/`](../../abgaben/tag13_2026-12-04/)
+
+- `f_you_goethe_26a_SAII_Tag13.pdf`: Aufgabe 8, Teil A + B on one A4 page
 
 ## Working files
 

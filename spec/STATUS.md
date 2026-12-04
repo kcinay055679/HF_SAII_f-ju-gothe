@@ -32,7 +32,7 @@ Closed Tage: 08, 10, 11 (04.12.2026). Open: 09 and 12, each only for its video.
 | --- | --- | --- |
 | 09 | Recherche video ≤ 2.5 min, MP4 to the Teams folder "Abgaben Tag9": script in tag09 work (~1:40), not recorded, overdue since 06.11. Everything else of Tag 09 is in Teams (checked 04.12.) | [tag09](tag09_2026-11-06/README.md) |
 | 12 | VideoProof, max 1 min **per person** (each teammate records their own), to the Teams folder of Tag 12: script in tag12 work, not in Teams (checked 04.12.), due 04.12. | [tag12](tag12_2026-11-27/README.md) |
-| 13 | Gruppenarbeit Backup & Restore summary PDF `f_you_goethe_26a_SAII_Tag13.pdf` (Teams folder "Tag 13"): docx filled as draft, Frage 2/3 per person open, due 04.12. | [tag13](tag13_2026-12-04/README.md) |
+| 13 | Gruppenarbeit Backup & Restore summary PDF `f_you_goethe_26a_SAII_Tag13.pdf` (Teams folder "Tag 13"): PDF in `abgaben/tag13_2026-12-04/`, not yet in Teams, due 04.12. | [tag13](tag13_2026-12-04/README.md) |
 | 13 | Restore-Protokoll with measured duration, Vorher-Nachher-Beleg, RTO/RPO-Bewertung, updated Risikoliste, Lernliste: not started, deadline not stated (assumed 11.12.) | [tag13](tag13_2026-12-04/README.md) |
 | – | Projektabgabe 09.01.2027: binding checklist (source, architecture, Inbetriebnahme, observability incl. ELK + Mattermost, security/recovery with RTO/RPO, incident report, handover, video ≤ 5 min) in `docs/General/TAG11 - 20.11.2026/SAII_Projektabgabe_Checkliste.pdf` | [tag11](tag11_2026-11-20/README.md) |
 
